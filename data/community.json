@@ -1,0 +1,633 @@
+{
+ "reports": {
+  "004": {
+   "result": "Not working on a Polestar 2",
+   "text": "A 2021 Polestar 2 Launch Edition owner asked about switching AWD to FWD through this; the answer was that it cannot be done by config.",
+   "threads": [
+    243
+   ]
+  },
+  "008": {
+   "result": "No Polestar 2 report",
+   "text": "A Polestar 2 import with a LHD/RHD mismatch acted like a RHD car; the cause was not resolved in the thread.",
+   "threads": [
+    494
+   ]
+  },
+  "023": {
+   "result": "Works on a Polestar 2",
+   "text": "A MY23 Polestar 2 with no packs: 04 worked. A 2021 base car: worked. A Polestar forum user found level 3 more abrupt. One poster says level 2 is a Japan market setting and level 1 is used everywhere else.",
+   "threads": [
+    187,
+    677,
+    4
+   ]
+  },
+  "025": {
+   "result": "No Polestar 2 report",
+   "text": "XC40 owners set 0A with no difference noticed; 05 may be warmer.",
+   "threads": [
+    205,
+    560
+   ]
+  },
+  "028": {
+   "result": "Not working on a Polestar 2",
+   "text": "A base Polestar 2 with Harman Kardon amplifier and speakers retrofitted plus this change: no audio. XC40 changes without hardware: no sound.",
+   "threads": [
+    1077,
+    560,
+    439
+   ]
+  },
+  "029": {
+   "result": "Works on a Polestar 2",
+   "text": "A US Polestar 2 converted to the EU Type 2 inlet: 03 plus the EU inlet-to-battery cable gave 3-phase Type 2 charging. The cable swap needs the battery lowered.",
+   "threads": [
+    631,
+    422
+   ]
+  },
+  "036": {
+   "result": "No Polestar 2 report",
+   "text": "A 2018 XC60: 03 plus 149 = 0F worked. Polestar 2 (2022 UK) and EC40 owners asked; no results posted.",
+   "threads": [
+    4,
+    1037,
+    1393
+   ]
+  },
+  "044": {
+   "result": "No Polestar 2 report",
+   "text": "Start/stop speed for combustion engines; not relevant on an electric car.",
+   "threads": [
+    191
+   ]
+  },
+  "049": {
+   "result": "No Polestar 2 report",
+   "text": "XC40 Recharge 2023: no effect.",
+   "threads": [
+    183,
+    931
+   ]
+  },
+  "050": {
+   "result": "No Polestar 2 report",
+   "text": "XC40 MY2019: 05 Police enables a key-operated emergency mode.",
+   "threads": [
+    1177
+   ]
+  },
+  "057": {
+   "result": "No Polestar 2 report",
+   "text": "XC40 22.5: changing drive mode switch items made no change.",
+   "threads": [
+    931
+   ]
+  },
+  "065": {
+   "result": "No Polestar 2 report",
+   "text": "A MY23 XC40 Recharge (North America) added the interior motion sensor module (P/N 31652852, connector pre-routed in the headliner) and set this: worked, adding Reduced Alarm Mode. The poster says it applies to all CMA cars including the Polestar 2.",
+   "threads": [
+    217
+   ]
+  },
+  "066": {
+   "result": "No Polestar 2 report",
+   "text": "Needs the siren with tilt sensor (P/N 31652494). Reported on CMA XC40 and SPA S60.",
+   "threads": [
+    217
+   ]
+  },
+  "085": {
+   "result": "No Polestar 2 report",
+   "text": "A MY23 XC40 Recharge: needs deadlock hardware; the setting alone does nothing.",
+   "threads": [
+    263
+   ]
+  },
+  "096": {
+   "result": "Partial on a Polestar 2",
+   "text": "A Polestar 2 owner wrote audible locking to clear errors after software 5.0.10. Needs the siren or buzzer.",
+   "threads": [
+    4,
+    779
+   ]
+  },
+  "100": {
+   "result": "Not working on a Polestar 2",
+   "text": "A 2022 Polestar 2 with all packs: an autonomous drive option brought up several warning lights and was set back.",
+   "threads": [
+    4
+   ]
+  },
+  "103": {
+   "result": "Works on a Polestar 2",
+   "text": "All patterns work on a Polestar 2. Pattern A is the Polestar 2 stock front and rear light show; B quick on/off; C front on/off with rear show; D glowing DRL with rear show; E pulsing DRL and rear bar; F like A. 01 acted like 02.",
+   "threads": [
+    45,
+    195
+   ]
+  },
+  "104": {
+   "result": "Not working on a Polestar 2",
+   "text": "A 2022 US Polestar 2 and a Launch Edition: no visible effect. The C40 has sequential rear signals from the factory.",
+   "threads": [
+    45,
+    195
+   ]
+  },
+  "106": {
+   "result": "Works on a Polestar 2",
+   "text": "Polestar 2 and XC40 (North America): changing 11 to 12 makes auto and adaptive high beam stay on between drives. The headlamp modules log U2300. Type B can turn off the amber side markers. After 3.6.2 / 3.6.4 only Type B keeps the setting.",
+   "threads": [
+    196,
+    121,
+    148,
+    928,
+    984,
+    7,
+    772
+   ]
+  },
+  "107": {
+   "result": "No Polestar 2 report",
+   "text": "A MY23 US C40 defaults to 04; 01 dropped a side marker.",
+   "threads": [
+    116
+   ]
+  },
+  "109": {
+   "result": "Works on a Polestar 2",
+   "text": "Polestar 2 2021 Launch Edition and 2022/2023 North American cars: 06 works. 03 is the North American Polestar 2 default. A MY22 XC40 without pixel lamps got headlamp errors on 05.",
+   "threads": [
+    783,
+    148,
+    196,
+    984,
+    772
+   ]
+  },
+  "113": {
+   "result": "Works on a Polestar 2",
+   "text": "A Polestar 2 owner set 01: front fog lights stay on with high beam, but only with manual high beam.",
+   "threads": [
+    644
+   ]
+  },
+  "114": {
+   "result": "Works on a Polestar 2",
+   "text": "A 2022 Polestar 2: 02 works, flashing the brake lights and turning on the hazards at a stop after hard braking. 03 is the North American default.",
+   "threads": [
+    331
+   ]
+  },
+  "115": {
+   "result": "No Polestar 2 report",
+   "text": "A 2018 XC40 fog light retrofit without wiring: lamps did not light.",
+   "threads": [
+    909
+   ]
+  },
+  "142": {
+   "result": "Not working on a Polestar 2",
+   "text": "Park Assist Pilot (automatic parking) was never implemented on CMA cars with Google built in. On an XC60 with the same system, any value other than 07 broke the parking beepers. Keep 07.",
+   "threads": [
+    304,
+    606,
+    247,
+    798
+   ]
+  },
+  "144": {
+   "result": "No Polestar 2 report",
+   "text": "A MY23 XC40 Recharge set 02 and found no control for it.",
+   "threads": [
+    153
+   ]
+  },
+  "145": {
+   "result": "Works on a Polestar 2",
+   "text": "A MY23 Polestar 2: 05 worked. A 2025 Polestar 2: 02 to 03 made Pilot Assist appear. MY23 XC40s with factory Pilot Assist use 05. A 2016 XC90 rejected 05.",
+   "threads": [
+    187,
+    4,
+    153
+   ]
+  },
+  "148": {
+   "result": "Works on a Polestar 2",
+   "text": "A 2022 US Polestar 2: 03 and 04 work. The menu can show Unavailable while it still works. After the EX40 2023 interface update the toggle disappeared but it still works.",
+   "threads": [
+    470,
+    644,
+    1370,
+    783,
+    153
+   ]
+  },
+  "149": {
+   "result": "Partial on a Polestar 2",
+   "text": "A Canadian MY21 Polestar 2 Launch Edition: 13 made adaptive cruise show Unavailable. A US Polestar 2 on 0F gets an icon and a toggle; it adjusts the set speed only when Pilot Assist is off.",
+   "threads": [
+    4,
+    644
+   ]
+  },
+  "152": {
+   "result": "No Polestar 2 report",
+   "text": "Base Polestar 2s reportedly have the rear corner radars from the factory but need BLIS mirrors. An XC40 retrofit gave a yellow warning.",
+   "threads": [
+    475,
+    909,
+    949
+   ]
+  },
+  "154": {
+   "result": "Works on a Polestar 2",
+   "text": "A 2021 Polestar 2 Launch Edition: 0B keeps the last camera view you chose. The US default forces the rear view.",
+   "threads": [
+    783,
+    10
+   ]
+  },
+  "155": {
+   "result": "No Polestar 2 report",
+   "text": "A MY23 XC40 set 02 and saw no change.",
+   "threads": [
+    153
+   ]
+  },
+  "168": {
+   "result": "No Polestar 2 report",
+   "text": "A 2020 V60 with Sensus: 05 changed only the boot logo.",
+   "threads": [
+    1397
+   ]
+  },
+  "186": {
+   "result": "Works on a Polestar 2",
+   "text": "A 2024 EU Polestar 2 owner reports it working after fitting the heated wheel and the matching steering wheel module. One report.",
+   "threads": [
+    624
+   ]
+  },
+  "207": {
+   "result": "Partial on a Polestar 2",
+   "text": "On a Polestar 2 it lets the car's own cameras show while driving; media video stays blocked.",
+   "threads": [
+    136
+   ]
+  },
+  "238": {
+   "result": "No Polestar 2 report",
+   "text": "MY23 XC40 Recharge with factory Pilot Assist reads 01. Owners advise leaving it alone.",
+   "threads": [
+    153,
+    560
+   ]
+  },
+  "244": {
+   "result": "Not working on a Polestar 2",
+   "text": "On a Polestar 2 the switch appears but stays greyed out.",
+   "threads": [
+    306
+   ]
+  },
+  "245": {
+   "result": "No Polestar 2 report",
+   "text": "XC40 2023 BEV tried 80: no setting appeared on the Google built-in system.",
+   "threads": [
+    284,
+    718
+   ]
+  },
+  "271": {
+   "result": "No Polestar 2 report",
+   "text": "On software 5.0.5, 01 adds a toggle on an XC40 B5 (a mild hybrid).",
+   "threads": [
+    1257
+   ]
+  },
+  "289": {
+   "result": "No Polestar 2 report",
+   "text": "An XC40 hybrid owner reports it failed. 04 was seen on a 2024 XC90.",
+   "threads": [
+    996
+   ]
+  },
+  "312": {
+   "result": "Not working on a Polestar 2",
+   "text": "A 2022 Polestar 2 with all packs: does nothing. An XC40 2020 D3 (EU) seemed to work; an XC40 B3 2025 did not. Level 2 is described as speeding up when you signal, with no automatic lane change.",
+   "threads": [
+    4,
+    560
+   ]
+  },
+  "314": {
+   "result": "Works on a Polestar 2",
+   "text": "A 2022 Polestar 2 Plus: adaptive cruise showed Unavailable until set to 02. A MY23 Polestar 2 uses 02.",
+   "threads": [
+    677,
+    187,
+    153,
+    4
+   ]
+  },
+  "316": {
+   "result": "No Polestar 2 report",
+   "text": "An XC40 B3 2025 got brake and parking brake warnings after changes here and to 317.",
+   "threads": [
+    560
+   ]
+  },
+  "317": {
+   "result": "No Polestar 2 report",
+   "text": "An XC40 B3 2025 got brake and parking brake warnings after changes here and to 316.",
+   "threads": [
+    560
+   ]
+  },
+  "359": {
+   "result": "No Polestar 2 report",
+   "text": "A 2023 T8 with 359 = 01 and 371 = 01 had a silenced pedestrian sound until software 2.13.",
+   "threads": [
+    430
+   ]
+  },
+  "360": {
+   "result": "Not working on a Polestar 2",
+   "text": "A Polestar 2 with a 0.1 MHz step listed stations but the tuner stayed on one frequency.",
+   "threads": [
+    1385
+   ]
+  },
+  "371": {
+   "result": "Not working on a Polestar 2",
+   "text": "A 2022 US Polestar 2: 03 gives an exterior speaker malfunction message; 01 alone gives a startup error.",
+   "threads": [
+    430
+   ]
+  },
+  "374": {
+   "result": "Not working on a Polestar 2",
+   "text": "A Polestar 2 with the purchased performance upgrade shows 02. No config value delivers the power upgrade; it is a signed software flash.",
+   "threads": [
+    466,
+    33
+   ]
+  },
+  "382": {
+   "result": "No Polestar 2 report",
+   "text": "Mentioned for XC40 MY22; Polestar 2 owners have asked about creep behavior. Values not documented.",
+   "threads": [
+    772,
+    1301
+   ]
+  },
+  "408": {
+   "result": "No Polestar 2 report",
+   "text": "A MY23 Polestar 2 reads Twist Beam here, which a forum regular calls a leftover label.",
+   "threads": [
+    520
+   ]
+  },
+  "452": {
+   "result": "No Polestar 2 report",
+   "text": "XC40 22.5: set to 01, no change.",
+   "threads": [
+    931
+   ]
+  },
+  "458": {
+   "result": "No Polestar 2 report",
+   "text": "A Polestar 2 shows without here before the car is read.",
+   "threads": [
+    223
+   ]
+  },
+  "499": {
+   "result": "No Polestar 2 report",
+   "text": "XC40 22.5: set to 01, no change.",
+   "threads": [
+    931
+   ]
+  },
+  "504": {
+   "result": "No Polestar 2 report",
+   "text": "Present in the Polestar 2 Orbit list; did not work on a SPA Sensus car.",
+   "threads": [
+    644,
+    1223,
+    21
+   ]
+  }
+ },
+ "official": {
+  "023": {
+   "text": "Jalopnik describes an Orbit preset, Cruise Control PA/ACC Level 1, that adds adaptive cruise and lane keeping to a US Polestar 2 ordered without Pilot.",
+   "links": [
+    "https://www.jalopnik.com/hack-your-way-to-the-superior-euro-headlights-the-gover-1851266675/"
+   ]
+  },
+  "106": {
+   "text": "A US Polestar 2 owner writing for Jalopnik (Feb 2024): with 11, high beam assist turns off at every power cycle; with 12 it stays on.",
+   "links": [
+    "https://www.jalopnik.com/hack-your-way-to-the-superior-euro-headlights-the-gover-1851266675/"
+   ]
+  },
+  "109": {
+   "text": "Jalopnik and Autoevolution: 06 turns on the adaptive pixel headlights on a US Polestar 2, and a software update can overwrite it (they say about twice a year).",
+   "links": [
+    "https://www.jalopnik.com/hack-your-way-to-the-superior-euro-headlights-the-gover-1851266675/",
+    "https://www.autoevolution.com/news/you-can-hack-polestar-2-headlights-to-enable-pixel-lights-in-the-us-but-it-won-t-last-228907.html"
+   ]
+  },
+  "144": {
+   "text": "The US Polestar 2 owner's manual documents Distance Alert: active above 30 km/h (19 mph), and off while adaptive cruise or Pilot Assist is on.",
+   "links": [
+    "https://www.polestar.com/us/manual/polestar-2/2021/2bcd643fc7eb45d1c0a81f6f39350142"
+   ]
+  },
+  "148": {
+   "text": "Euro NCAP (2022 Polestar 2): the car as tested could not adapt speed for curves and junctions, which fits curve speed support being off from the factory.",
+   "links": [
+    "https://www.euroncap.com/assessments/polestar/2/a011/"
+   ]
+  },
+  "162": {
+   "text": "Polestar's US/CA pre-delivery bulletin has dealers market-adapt the service reminder in VIDA.",
+   "links": [
+    "https://static.nhtsa.gov/odi/tsbs/2021/MC-10202482-9999.pdf"
+   ]
+  },
+  "270": {
+   "text": "The Polestar 2 MY25 manual ties battery heating to the preconditioning timer with the cable connected. A battery preconditioning toggle is documented only for the Polestar 4.",
+   "links": [
+    "https://www.polestar.com/us/manual/polestar-2/2025/"
+   ]
+  },
+  "291": {
+   "text": "NHTSA recall 25V-409 (US Polestar 2 MY2021 to 2025): one pedal drive could lose braking because of software in the brake control module (BCM2). Fixed by software from June 2025. Changes that touch one pedal drive behavior act on that module.",
+   "links": [
+    "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V409-7690.pdf"
+   ]
+  },
+  "312": {
+   "text": "Euro NCAP (2022 Polestar 2): a lane change assist function is not available. Polestar 2 owner's manuals through MY25 have no lane change assist page; it appears only in the Polestar 3, 4, and 5 manuals.",
+   "links": [
+    "https://www.euroncap.com/assessments/polestar/2/a011/"
+   ]
+  },
+  "359": {
+   "text": "FMVSS 141 requires the pedestrian warning sound whenever propulsion is on and the car is not in park, up to about 30 km/h, and section S8 bars regulated businesses from disabling it. Polestar's three sounds are drive, reverse, and idle.",
+   "links": [
+    "https://codes.findlaw.com/cfr/title-49-transportation/cfr-sect-49-571-141/",
+    "https://www.polestar.com/global/news/the-sounds-of-the-polestar-2/"
+   ]
+  },
+  "364": {
+   "text": "Calibration of the pedestrian warning sound required by FMVSS 141; see parameter 359.",
+   "links": [
+    "https://codes.findlaw.com/cfr/title-49-transportation/cfr-sect-49-571-141/"
+   ]
+  },
+  "371": {
+   "text": "FMVSS 141 requires the pedestrian warning sound on US cars; see parameter 359.",
+   "links": [
+    "https://codes.findlaw.com/cfr/title-49-transportation/cfr-sect-49-571-141/"
+   ]
+  },
+  "382": {
+   "text": "Creep and one pedal behavior are handled by the brake control module covered by NHTSA recall 25V-409. Make sure the recall software is installed before changing it.",
+   "links": [
+    "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V409-7690.pdf"
+   ]
+  },
+  "411": {
+   "text": "Polestar 2 manuals (MY21 to MY24) give only manual car wash steps. A one-tap car wash mode is documented only for the Polestar 4.",
+   "links": [
+    "https://www.polestar.com/us/manual/polestar-2/2024/"
+   ]
+  },
+  "494": {
+   "text": "Euro NCAP (2022 Polestar 2): lane change assist is not available, and driver monitoring is steering wheel torque only. No Polestar 2 manual through MY25 describes automatic lane changes; they appear only for the Polestar 3, 4, and 5.",
+   "links": [
+    "https://www.euroncap.com/assessments/polestar/2/a011/"
+   ]
+  }
+ },
+ "general": [
+  "Software updates (Polestar 2 2.12, 3.6.x, 5.0.x, 5.2.16) often reset or change items. Owners restore factory values before an update and apply their changes again after it.",
+  "Late build 2026 CEMs refuse Orbit's security access.",
+  "Some 2023 and later Polestar 2 headlamp modules use signed software, so a used module cannot be reprogrammed.",
+  "Item names and values can differ by model, year, and software version.",
+  "VDASH lists the MY24 Polestar 2 as not supported (MY23 worked). Its forum also advises reverting Orbit and VDASH changes before a dealer visit, since otherwise updates can be blocked.",
+  "Carly, OBDeleven, and V-Tool publish no Polestar 2 configuration support."
+ ],
+ "values": {
+  "008": {
+   "values": {
+    "01": "Left-hand drive",
+    "02": "Right-hand drive"
+   },
+   "threads": [
+    494
+   ],
+   "links": []
+  },
+  "023": {
+   "values": {
+    "01": "Adaptive cruise control (base level reported on an XC90)",
+    "04": "Adaptive cruise control, stop and go, level 1",
+    "07": "Adaptive cruise control, stop and go, level 2 (owner called it aggressive)"
+   },
+   "threads": [
+    187
+   ],
+   "links": []
+  },
+  "103": {
+   "values": {},
+   "threads": [
+    195
+   ],
+   "links": []
+  },
+  "105": {
+   "values": {},
+   "threads": [
+    195
+   ],
+   "links": []
+  },
+  "106": {
+   "values": {
+    "11": "LED, Type A, pixel headlamp with HCM (community, seen after software 3.6.2)",
+    "12": "LED, Type B, pixel headlamp with HCM"
+   },
+   "threads": [
+    783,
+    928
+   ],
+   "links": []
+  },
+  "109": {
+   "values": {
+    "06": "AHB3 adaptive pixel lights enabled"
+   },
+   "threads": [
+    783
+   ],
+   "links": []
+  },
+  "145": {
+   "values": {
+    "02": "Traffic jam assist, level 1",
+    "03": "Traffic jam assist, level 2",
+    "04": "Traffic jam assist, higher level (did not work for the reporter)",
+    "05": "Traffic jam assist, level 4"
+   },
+   "threads": [
+    187
+   ],
+   "links": []
+  },
+  "148": {
+   "values": {
+    "04": "Curve speed warning and curve speed assist enabled"
+   },
+   "threads": [
+    783
+   ],
+   "links": []
+  },
+  "154": {
+   "values": {
+    "0B": "Parking camera 360 Gen2 enabled"
+   },
+   "threads": [
+    783
+   ],
+   "links": []
+  },
+  "314": {
+   "values": {
+    "01": "ACC version 1",
+    "02": "ACC version 2"
+   },
+   "threads": [
+    187
+   ],
+   "links": []
+  },
+  "374": {
+   "values": {},
+   "threads": [
+    33
+   ],
+   "links": []
+  }
+ }
+}

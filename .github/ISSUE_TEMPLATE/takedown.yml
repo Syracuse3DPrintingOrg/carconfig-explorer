@@ -1,0 +1,30 @@
+name: Takedown request
+description: Ask for material you own to be removed or credited differently.
+title: "Takedown: "
+labels: ["takedown"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We remove material on request, no reason needed. If you would rather not post publicly, email info@syracuse3Dprinting.com instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be removed or changed?
+      description: A parameter number, a forum thread link, a data file, or anything else that identifies it.
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: What would you like done?
+      options:
+        - Remove it
+        - Credit it differently
+        - Remove it and rewrite the repository history
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: How can we reach you if we have a question? (optional)

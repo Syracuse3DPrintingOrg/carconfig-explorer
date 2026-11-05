@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="/*CSP*/">
+<meta name="referrer" content="no-referrer">
+<title>CARCONFIG Explorer</title>
+<style>
+:root{
+  --bg:#f6f7f9;--panel:#fff;--ink:#16191d;--muted:#5b6470;--line:#dfe3e8;
+  --accent:#a86f0c;--yes:#1f7a45;--yes-bg:#e3f4ea;--no:#a3292b;--no-bg:#fbe6e6;
+  --unk:#5b6470;--unk-bg:#eceff3;--warn:#7a4f00;--warn-bg:#fff4dc;--chip:#eef1f5;--hi:#fff8e8;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1215;--panel:#171b20;--ink:#e7eaee;--muted:#9aa4b0;--line:#2a3038;
+  --accent:#e0a640;--yes:#5fd393;--yes-bg:#16301f;--no:#ff8a8a;--no-bg:#3a1a1b;
+  --unk:#9aa4b0;--unk-bg:#232931;--warn:#f2c46b;--warn-bg:#33280f;--chip:#232931;--hi:#221d12;}}
+:root[data-theme="dark"]{
+  --bg:#0f1215;--panel:#171b20;--ink:#e7eaee;--muted:#9aa4b0;--line:#2a3038;
+  --accent:#e0a640;--yes:#5fd393;--yes-bg:#16301f;--no:#ff8a8a;--no-bg:#3a1a1b;
+  --unk:#9aa4b0;--unk-bg:#232931;--warn:#f2c46b;--warn-bg:#33280f;--chip:#232931;--hi:#221d12;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 16px 8px;max-width:1280px;margin:0 auto}
+h1{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+h2{font-size:18px;margin:32px 0 6px}
+.sub{color:var(--muted);margin:0;max-width:860px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 48px}
+.drop{margin:16px 0;border:2px dashed var(--line);border-radius:12px;background:var(--panel);padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.drop.over{border-color:var(--accent);background:var(--hi)}
+.drop p{margin:0;flex:1 1 320px}
+.drop small{color:var(--muted)}
+.files{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.files li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.files .nm{font-weight:600;word-break:break-all}
+.files .meta{color:var(--muted);font-size:13px}
+.files .role{font-size:12px;font-weight:700;color:var(--accent);min-width:64px}
+.files .sp{margin-left:auto;display:flex;gap:4px}
+.files button{padding:4px 8px;font-size:13px}
+.err{color:var(--no)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px;cursor:pointer}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--muted);font-size:13px}
+.stat.on{outline:2px solid var(--accent)}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+input[type=search]{flex:1 1 280px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:15px}
+select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:14px;max-width:100%}
+button,.btn{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;font-size:14px;font-family:inherit}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.count{color:var(--muted);font-size:13px;margin-left:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--panel);cursor:pointer;user-select:none;white-space:nowrap}
+tr.row{cursor:pointer}
+tr.row:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+td.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;white-space:nowrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.changed{color:var(--accent);font-weight:700}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-yes{background:var(--yes-bg);color:var(--yes)}
+.b-no{background:var(--no-bg);color:var(--no)}
+.b-unk{background:var(--unk-bg);color:var(--unk)}
+.b-part{background:var(--warn-bg);color:var(--warn)}
+.chip{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 6px;margin:1px 3px 1px 0;font-size:12px}
+.chip.cur{outline:1px solid var(--accent)}
+.warn{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600}
+tr.detail td{background:color-mix(in srgb,var(--panel) 92%,var(--bg));font-size:14px}
+.detail dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;overflow-wrap:anywhere}
+.vals{margin:0;padding:0;list-style:none}
+.vals li{margin:2px 0}
+.vals .cur{font-weight:700;color:var(--accent)}
+.legend{color:var(--muted);font-size:14px;margin-top:8px;max-width:900px}
+.legend p{margin:8px 0}
+.credits{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 18px 12px;margin-top:12px;max-width:900px}
+.credits li{margin:6px 0}
+a{color:var(--accent)}
+.hide{display:none!important}
+footer{color:var(--muted);font-size:13px;margin-top:32px;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr.row{border-bottom:1px solid var(--line);padding:6px 0}
+  td{border:0;padding:4px 12px}
+  td[data-label]::before{content:attr(data-label);display:block;font-size:11px;text-transform:uppercase;color:var(--muted)}
+  .detail dl{grid-template-columns:1fr}
+  .count{margin-left:0;width:100%}
+  .controls{position:static}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>CARCONFIG Explorer</h1>
+  <p class="sub">A searchable list of every known CARCONFIG parameter for the Polestar 2 and other Volvo CMA and SPA cars, with what each one does, its known values, owner results, and warnings. Load your own OrBit <span class="mono">.orb</span> files to see your car's original and current values side by side.</p>
+</header>
+<div class="wrap">
+  <div class="drop" id="drop">
+    <p><b>Your files stay on your device.</b> They are read by this page in your browser and never uploaded. The page is not allowed to make network requests at all (you can check this in your browser's developer tools), and nothing is saved after you close the tab.<br><small>Load one or more OrBit profile files. The oldest file is treated as the original and the newest as current. You can change the order.</small></p>
+    <label class="btn primary" for="pick">Choose .orb files</label>
+    <input type="file" id="pick" accept=".orb" multiple class="hide">
+    <button type="button" id="clearFiles" class="hide">Remove files</button>
+  </div>
+  <ul class="files" id="files"></ul>
+  <div class="stats" id="stats"></div>
+  <section>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search number, name, value, note..." autocomplete="off">
+    <select id="fApp"><option value="">Any applicability</option><option value="yes">Applicable</option><option value="no">Not applicable</option><option value="unknown">Unknown</option></select>
+    <select id="fCat"><option value="">All categories</option></select>
+    <select id="fConf"><option value="">Any owner report</option></select>
+    <select id="fTag"><option value="">Any tag</option></select>
+    <button id="reset" type="button">Clear</button>
+    <button id="csv" type="button">Download CSV</button>
+    <span class="count" id="count"></span>
+  </div>
+  <table>
+    <thead><tr>
+      <th data-k="index">Param</th><th data-k="name">Function</th><th data-k="category">Category</th>
+      <th data-k="original">Original</th><th data-k="current">Current</th><th data-k="applicable">Applicable</th><th data-k="owner_result">Owner reports</th><th>Values</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  </section>
+
+  <h2>How to read this</h2>
+  <div class="legend" id="legend"></div>
+
+  <h2 id="credits">Credits and data owners</h2>
+  <div class="credits" id="creditsBody"></div>
+
+  <h2 id="takedown">Takedown and corrections</h2>
+  <div class="legend" id="takedownBody"></div>
+
+  <footer id="foot"></footer>
+</div>
+<script>
+const META = /*META*/{};
+const REF = /*DATA*/[];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(3,"0");
+const OWN = {"Works on a Polestar 2":"b-yes","Not working on a Polestar 2":"b-no","Partial on a Polestar 2":"b-part"};
+const APP = {yes:["Applicable","b-yes"],no:["Not applicable","b-no"],unknown:["Unknown","b-unk"],none:["Load a file","b-unk"]};
+
+/* ---------- OrBit .orb decoder ----------
+   An .orb file is a Python pickle of one dict of strings. Pickles can carry
+   code, so this reader understands only the handful of instructions a plain
+   dict of strings uses and rejects the file on anything else. It never runs
+   anything from the file. */
+function decodeOrb(buf){
+  const b = new Uint8Array(buf), td = new TextDecoder("utf-8", {fatal:true});
+  let i = 0; const stack = [], marks = [];
+  const need = n => { if (i + n > b.length) throw new Error("file ends early"); };
+  const u32 = () => { need(4); const v = b[i] | b[i+1]<<8 | b[i+2]<<16 | (b[i+3]<<24>>>0); i += 4; return v>>>0; };
+  const str = n => { need(n); const s = td.decode(b.subarray(i, i+n)); i += n; return s; };
+  const pairs = (d, items) => {
+    if (items.length % 2) throw new Error("odd number of items");
+    for (let k = 0; k < items.length; k += 2) {
+      if (typeof items[k] !== "string" || typeof items[k+1] !== "string") throw new Error("not a dict of strings");
+      d[items[k]] = items[k+1];
+    }
+  };
+  while (i < b.length) {
+    const op = b[i++];
+    switch (op) {
+      case 0x80: need(1); i += 1; break;                 // PROTO
+      case 0x95: need(8); i += 8; break;                 // FRAME
+      case 0x7d: stack.push(Object.create(null)); break; // EMPTY_DICT
+      case 0x28: marks.push(stack.length); break;        // MARK
+      case 0x94: break;                                  // MEMOIZE
+      case 0x71: need(1); i += 1; break;                 // BINPUT
+      case 0x72: need(4); i += 4; break;                 // LONG_BINPUT
+      case 0x8c: { need(1); const n = b[i++]; stack.push(str(n)); break; } // SHORT_BINUNICODE
+      case 0x58: { const n = u32(); stack.push(str(n)); break; }          // BINUNICODE
+      case 0x73: { const v = stack.pop(), k = stack.pop(); pairs(stack[stack.length-1], [k, v]); break; } // SETITEM
+      case 0x75: { if (!marks.length) throw new Error("bad structure"); const m = marks.pop(); const items = stack.splice(m); pairs(stack[stack.length-1], items); break; } // SETITEMS
+      case 0x2e: {                                       // STOP
+        if (stack.length !== 1 || typeof stack[0] !== "object") throw new Error("not a single dict");
+        const out = {};
+        for (const [k, v] of Object.entries(stack[0])) {
+          if (!/^\d{1,3}$/.test(k)) throw new Error("unexpected key " + k.slice(0, 12));
+          out[+k] = v;
+        }
+        if (!Object.keys(out).length) throw new Error("no parameters");
+        return out;
+      }
+      default: throw new Error("unsupported content (instruction 0x" + op.toString(16).padStart(2,"0") + "), so it was not read");
+    }
+    if (stack.some(x => x === undefined)) throw new Error("bad structure");
+  }
+  throw new Error("file ends early");
+}
+const splitVal = v => { const m = /^([0-9A-Fa-f]{2})\b\s*:?\s*([\s\S]*)$/.exec(String(v).trim()); return m ? [m[1].toUpperCase(), m[2].trim()] : ["", String(v).trim()]; };
+
+/* ---------- state ---------- */
+let FILES = [];  // {name, date, params:{num:value}}
+let DATA = [];
+
+function applicability(cur, label, inAny){
+  if (!FILES.length) return ["none", "Load your .orb files to see what applies to your car."];
+  if (!inAny) return ["no", "This parameter is not in any of the files you loaded, so your car's software does not expose it."];
+  if (cur === undefined) return ["unknown", "Not in your newest file, though an earlier file had it."];
+  const l = label.toLowerCase();
+  if (/^with\b/.test(l) || /,\s*with\b/.test(l)) return ["yes", `Your newest file reads this as fitted or active: "${label}".`];
+  if (/^(without|no|not|none)\b/.test(l) || /\(no [a-z ]+\)/.test(l)) return ["no", `Your newest file reads this as not fitted: "${label}". Other values would need the hardware added.`];
+  return ["unknown", "Your file does not say whether the hardware or function behind the other values is present."];
+}
+
+function build(){
+  const nums = new Set(REF.map(r => r.index));
+  FILES.forEach(f => Object.keys(f.params).forEach(k => nums.add(+k)));
+  const first = FILES[0], last = FILES[FILES.length-1];
+  DATA = [...nums].sort((a,b)=>a-b).map(n => {
+    const r = REF.find(x => x.index === n) || {index:n, name:"Unlabeled (only the value is known)", category:"Other", what:"", values:{}, tags:[], links:[], owner_result:"No Polestar 2 report", owner_report:"", official:"", warning:"", module:"", orbit_name:""};
+    const d = {...r, values:{...r.values}, tags:[...(r.tags||[])]};
+    const reads = FILES.map(f => f.params[n] !== undefined ? splitVal(f.params[n]) : null);
+    reads.slice().reverse().forEach(rd => { if (rd && rd[0]) { const old = d.values[rd[0]]; if (!old || / \((Orbit list|owner report)\)$/.test(old) || rd[1]) d.values[rd[0]] = (rd[1] || "Undefined") + " (your file)"; } });
+    const inAny = reads.some(Boolean);
+    const curR = last ? reads[reads.length-1] : null, orR = first ? reads[0] : null;
+    d.current = curR ? curR[0] : (FILES.length ? "absent" : "");
+    d.original = orR ? orR[0] : (FILES.length ? "absent" : "");
+    d.by_file = FILES.length ? FILES.map((f,i) => [f.name, reads[i] ? reads[i][0] : "absent"]) : [];
+    const [app, why] = applicability(curR ? curR[0] : undefined, curR ? curR[1] : "", inAny);
+    d.applicable = app; d.applicable_reason = why;
+    if (FILES.length > 1 && inAny) {
+      const codes = reads.map(x => x ? x[0] : "absent");
+      if (codes[0] !== codes[codes.length-1]) d.tags.push("Differs from original");
+      else if (new Set(codes).size > 1) d.tags.push("Changed between files");
+      if (!reads[0] && reads.some(Boolean)) d.tags.push("Added in a later file");
+    }
+    if (curR && (curR[1] === "" || /^undefined$/i.test(curR[1]))) d.tags.push("No label in Orbit");
+    if (inAny) d.tags.push("In your files");
+    d._h = [pad(d.index),d.index,d.name,d.category,d.module,d.current,d.original,d.what,d.warning,d.orbit_name,d.owner_report,d.owner_result,d.official,...d.tags,...Object.entries(d.values).flat()].join(" ").toLowerCase();
+    return d;
+  });
+  fillFilters();
+}
+
+function fillFilters(){
+  const keep = s => $(s).value;
+  const setOpts = (sel, first, items) => { const v = keep(sel); $(sel).innerHTML = `<option value="">${first}</option>` + items.map(c=>`<option>${esc(c)}</option>`).join(""); if (items.includes(v)) $(sel).value = v; };
+  setOpts("#fCat", "All categories", [...new Set(DATA.map(d=>d.category))].sort());
+  setOpts("#fTag", "Any tag", [...new Set(DATA.flatMap(d=>d.tags))].sort());
+  setOpts("#fConf", "Any owner report", [...new Set(DATA.map(d=>d.owner_result))].sort());
+}
+
+let sortK="index",sortDir=1,open=new Set();
+const hx=k=>{const n=parseInt(k,16);return isNaN(n)?999:n};
+function filtered(){
+  const q=$("#q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const fa=$("#fApp").value,fc=$("#fCat").value,fo=$("#fConf").value,ft=$("#fTag").value;
+  const rows=DATA.filter(d=>(!fa||d.applicable===fa)&&(!fc||d.category===fc)&&(!fo||d.owner_result===fo)&&(!ft||d.tags.includes(ft))&&q.every(t=>d._h.includes(t)));
+  rows.sort((a,b)=>{const x=a[sortK]??"",y=b[sortK]??"";return (typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y)))*sortDir});
+  return rows;
+}
+function render(){
+  const rows=filtered(), fa=$("#fApp").value, ft=$("#fTag").value;
+  $("#count").textContent=`${rows.length} of ${DATA.length} shown`;
+  $("#tb").innerHTML=rows.map(d=>{
+    const [al,ac]=APP[d.applicable]||APP.unknown;
+    const vals=Object.entries(d.values).sort((a,b)=>hx(a[0])-hx(b[0]));
+    const pri=k=>k===d.current?0:k===d.original?1:2;
+    const vchips=[...vals].sort((a,b)=>pri(a[0])-pri(b[0])||hx(a[0])-hx(b[0]));
+    const chips=vchips.slice(0,4).map(([k])=>`<span class="chip mono ${k===d.current?"cur":""}">${esc(k)}</span>`).join("")+(vals.length>4?`<span class="chip">+${vals.length-4}</span>`:"");
+    const diff=d.original&&d.current&&d.original!==d.current;
+    let h=`<tr class="row" data-i="${d.index}">
+      <td class="num" data-label="Param">${pad(d.index)}</td>
+      <td data-label="Function"><b>${esc(d.name)}</b><div>${d.tags.map(t=>`<span class="${t==="Warning"?"warn":"chip"}">${esc(t)}</span>`).join(" ")}</div></td>
+      <td data-label="Category">${esc(d.category)}</td>
+      <td data-label="Original" class="mono">${esc(d.original||"-")}</td>
+      <td data-label="Current" class="mono ${diff?"changed":""}">${esc(d.current||"-")}</td>
+      <td data-label="Applicable"><span class="badge ${ac}">${al}</span></td>
+      <td data-label="Owner reports"><span class="badge ${OWN[d.owner_result]||"b-unk"}">${esc(d.owner_result.replace(" on a Polestar 2","").replace("No Polestar 2 report","No P2 report"))}</span></td>
+      <td data-label="Values">${chips}</td></tr>`;
+    if(open.has(d.index)){
+      const vl=vals.map(([k,v])=>`<li class="${k===d.current?"cur":""}"><span class="mono">${esc(k)}</span> ${esc(v)}${k===d.current?" (current)":""}${k===d.original&&k!==d.current?" (original)":""}</li>`).join("");
+      h+=`<tr class="detail"><td colspan="8"><dl>
+        ${d.orbit_name?`<dt>Orbit name</dt><dd class="mono">${esc(d.orbit_name)}</dd>`:""}
+        <dt>What it does</dt><dd>${esc(d.what||"No description yet.")}</dd>
+        ${d.module?`<dt>Module</dt><dd>${esc(d.module)}</dd>`:""}
+        ${FILES.length?`<dt>Original / current</dt><dd><span class="mono">${esc(d.original||"-")}</span> ${esc(d.values[d.original]||"")} &rarr; <span class="mono">${esc(d.current||"-")}</span> ${esc(d.values[d.current]||"")}</dd>`:""}
+        ${d.by_file.length>1?`<dt>Each file</dt><dd>${d.by_file.map(([r,v])=>`<span class="chip">${esc(r)}: <span class="mono">${esc(v)}</span></span>`).join(" ")}</dd>`:""}
+        <dt>Values</dt><dd><ul class="vals">${vl||"<li>None published</li>"}</ul></dd>
+        <dt>Applicability</dt><dd><span class="badge ${ac}">${al}</span> ${esc(d.applicable_reason||"")}</dd>
+        ${d.warning?`<dt>Warning</dt><dd><span class="warn">Warning</span> ${esc(d.warning)}</dd>`:""}
+        ${d.official?`<dt>Official and press</dt><dd>${esc(d.official)}</dd>`:""}
+        ${d.owner_report?`<dt>Owner reports</dt><dd>${esc(d.owner_report)}</dd>`:""}
+        <dt>Sources</dt><dd>${(d.links||[]).map(l=>`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${esc(l.replace(/^https?:\/\//,""))}</a>`).join("<br>")||"None"}${d.source?`<div>${esc(d.source)}</div>`:""}</dd>
+      </dl></td></tr>`;
+    }
+    return h;
+  }).join("");
+  const n=k=>DATA.filter(d=>d.applicable===k).length;
+  const cards=[["","All parameters",DATA.length,"a"]];
+  if(FILES.length){cards.push(["yes","Applicable",n("yes"),"a"],["no","Not applicable",n("no"),"a"],["unknown","Unknown",n("unknown"),"a"]);
+    if(FILES.length>1)cards.push(["Differs from original","Changed from original",DATA.filter(d=>d.tags.includes("Differs from original")).length,"t"]);
+    cards.push(["In your files","In your files",DATA.filter(d=>d.tags.includes("In your files")).length,"t"]);}
+  else cards.push(["Warning","With a warning",DATA.filter(d=>d.tags.includes("Warning")).length,"t"]);
+  $("#stats").innerHTML=cards.map(([k,l,c,t])=>`<div class="stat ${(t==="a"?(fa===k&&!ft):ft===k)?"on":""}" data-${t}="${esc(k)}"><b>${c}</b><span>${esc(l)}</span></div>`).join("");
+}
+
+function renderFiles(){
+  $("#clearFiles").classList.toggle("hide", !FILES.length);
+  $("#files").innerHTML = FILES.map((f,i)=>{
+    const role = FILES.length===1 ? "Current" : i===0 ? "Original" : i===FILES.length-1 ? "Current" : "Read " + (i+1);
+    return `<li><span class="role">${role}</span><span class="nm">${esc(f.name)}</span><span class="meta">${Object.keys(f.params).length} parameters${f.date?", file dated "+esc(f.date):""}</span>
+      <span class="sp"><button type="button" data-mv="${i}" data-d="-1" ${i===0?"disabled":""} aria-label="Move earlier">&uarr;</button><button type="button" data-mv="${i}" data-d="1" ${i===FILES.length-1?"disabled":""} aria-label="Move later">&darr;</button><button type="button" data-rm="${i}" aria-label="Remove">Remove</button></span></li>`;
+  }).join("") + (FILES.length>1 && new Set(FILES.map(f=>f.ts)).size<FILES.length ? `<li class="meta">Some files have the same date, so check the order: the first should be the oldest read and the last the newest.</li>` : "")
+    + (window._errs||[]).map(e=>`<li class="err">${esc(e)}</li>`).join("");
+}
+
+async function addFiles(list){
+  window._errs = [];
+  for (const file of list) {
+    try {
+      if (file.size > 2_000_000) throw new Error("too large for a profile file");
+      const params = decodeOrb(await file.arrayBuffer());
+      FILES.push({name:file.name, ts:file.lastModified||0, date:file.lastModified?new Date(file.lastModified).toISOString().slice(0,10):"", params});
+    } catch (e) { window._errs.push(`${file.name}: ${e.message}`); }
+  }
+  FILES.sort((a,b)=>a.ts-b.ts);
+  refresh();
+}
+function refresh(){ renderFiles(); build(); render(); }
+
+/* ---------- events ---------- */
+$("#pick").addEventListener("change", e => { addFiles([...e.target.files]); e.target.value=""; });
+const drop=$("#drop");
+["dragenter","dragover"].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();if(t==="drop"||e.target===document.documentElement)drop.classList.remove("over")}));
+document.addEventListener("drop",e=>{if(e.dataTransfer&&e.dataTransfer.files.length)addFiles([...e.dataTransfer.files])});
+$("#files").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.rm!==undefined)FILES.splice(+b.dataset.rm,1);
+  if(b.dataset.mv!==undefined){const i=+b.dataset.mv,j=i+ +b.dataset.d;[FILES[i],FILES[j]]=[FILES[j],FILES[i]];}
+  window._errs=[];refresh();});
+$("#clearFiles").addEventListener("click",()=>{FILES=[];window._errs=[];refresh()});
+$("#tb").addEventListener("click",e=>{const r=e.target.closest("tr.row");if(!r||e.target.closest("a"))return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);render()});
+$("#stats").addEventListener("click",e=>{const s=e.target.closest(".stat");if(!s)return;if(s.dataset.t!==undefined){$("#fApp").value="";$("#fTag").value=s.dataset.t}else{$("#fTag").value="";$("#fApp").value=s.dataset.a}render()});
+document.querySelectorAll("th[data-k]").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;sortDir=sortK===k?-sortDir:1;sortK=k;render()}));
+["#q","#fApp","#fCat","#fConf","#fTag"].forEach(s=>$(s).addEventListener("input",render));
+$("#reset").addEventListener("click",()=>{$("#q").value="";["#fApp","#fCat","#fConf","#fTag"].forEach(s=>$(s).value="");open.clear();render()});
+$("#csv").addEventListener("click",()=>{
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const head=["param","function","category","original","current","applicable","owner_result","warning",...FILES.map(f=>f.name)];
+  const lines=[head.map(q).join(",")].concat(filtered().map(d=>[pad(d.index),d.name,d.category,d.original,d.current,d.applicable,d.owner_result,d.warning,...d.by_file.map(x=>x[1])].map(q).join(",")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/csv"}));a.download="carconfig.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+$("#legend").innerHTML = META.legend;
+$("#creditsBody").innerHTML = META.credits;
+$("#takedownBody").innerHTML = META.takedown;
+$("#foot").innerHTML = META.footer;
+const p=new URLSearchParams(location.search);if(p.get("q"))$("#q").value=p.get("q");
+refresh();
+</script>
+</body>
+</html>

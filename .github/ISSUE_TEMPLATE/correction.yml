@@ -1,0 +1,23 @@
+name: Correction
+description: Report a wrong value, description, or owner result.
+title: "Correction: parameter "
+labels: ["correction"]
+body:
+  - type: input
+    id: param
+    attributes:
+      label: Parameter number
+      placeholder: "106"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A forum thread, manual page, or your own result (model, year, software version). Please do not attach .orb files, and never post a VIN.

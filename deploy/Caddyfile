@@ -1,0 +1,23 @@
+# Serves the built page. The page itself carries a matching CSP in a meta tag,
+# so the downloaded copy is just as locked down when opened from disk.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	root * /srv
+	file_server
+	import /etc/caddy/csp.caddy
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), usb=(), serial=(), bluetooth=()"
+		Cross-Origin-Opener-Policy same-origin
+		Cache-Control "no-cache"
+		-Server
+	}
+	@download path /carconfig-explorer.html
+	header @download Content-Disposition "attachment; filename=carconfig-explorer.html"
+}

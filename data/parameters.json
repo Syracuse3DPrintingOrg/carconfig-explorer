@@ -1,0 +1,1797 @@
+{
+ "params": {
+  "001": {
+   "name": "Vehicle type",
+   "category": "Vehicle and market",
+   "what": "Identifies the car model to every module. Changing it tells the modules they are in a different model.",
+   "warning": "Every module reads this. A wrong value makes them think they are in a different model."
+  },
+  "002": {
+   "name": "Number of doors",
+   "category": "Body and glass",
+   "what": "Body style as door count."
+  },
+  "003": {
+   "name": "Driveline",
+   "category": "Powertrain",
+   "what": "Front, rear, or all wheel drive. Modules use it for traction and torque handling."
+  },
+  "005": {
+   "name": "Combustion engine type",
+   "category": "Powertrain",
+   "what": "Engine fitted for propulsion."
+  },
+  "006": {
+   "name": "Fuel type",
+   "category": "Powertrain",
+   "what": "Fuel the car runs on."
+  },
+  "007": {
+   "name": "Engine generation",
+   "category": "Powertrain",
+   "what": "Engine platform generation (VEA2). Carried over from the combustion cars."
+  },
+  "008": {
+   "name": "Steering wheel position",
+   "category": "Vehicle and market",
+   "what": "Left or right hand drive. Affects wiper park position, mirror and assist geometry, and some display layouts."
+  },
+  "009": {
+   "name": "Transmission",
+   "category": "Powertrain",
+   "what": "Drivetrain gearbox type."
+  },
+  "010": {
+   "name": "Gearbox type",
+   "category": "Powertrain",
+   "what": "Manual or automatic gearbox logic."
+  },
+  "011": {
+   "name": "Fuel tank volume",
+   "category": "Powertrain",
+   "what": "Fuel tank size."
+  },
+  "012": {
+   "name": "Fuel sensor",
+   "category": "Powertrain",
+   "what": "Fuel level sensors fitted."
+  },
+  "013": {
+   "name": "Propulsion type",
+   "category": "Powertrain",
+   "what": "Battery electric, hybrid, or combustion. Many modules branch on this value.",
+   "warning": "Many modules branch on propulsion type. A wrong value can throw faults across the car."
+  },
+  "014": {
+   "name": "Remote monitoring system",
+   "category": "Infotainment and displays",
+   "what": "Remote vehicle monitoring."
+  },
+  "015": {
+   "name": "Turbo",
+   "category": "Powertrain",
+   "what": "Turbocharger configuration. Not fitted on an electric car."
+  },
+  "016": {
+   "name": "Power steering type",
+   "category": "Chassis, brakes, steering",
+   "what": "Electric power steering, and whether steering feel can be personalized in the settings menu."
+  },
+  "017": {
+   "name": "Tire dimension",
+   "category": "Chassis, brakes, steering",
+   "what": "Tire size. Used by the speedometer, odometer, tire monitoring, and stability control.",
+   "warning": "Speed, tire monitoring, and stability control use this. Set it to the tire size actually fitted."
+  },
+  "018": {
+   "name": "Rolling circumference",
+   "category": "Chassis, brakes, steering",
+   "what": "Tire rolling circumference. Speed and distance are calculated from it, so it should match the tires fitted.",
+   "warning": "Speed, odometer, and stability control use this. A value that does not match the tires makes the speedometer and odometer read wrong."
+  },
+  "020": {
+   "name": "Tire pressure monitoring menu",
+   "category": "Chassis, brakes, steering",
+   "what": "What the tire pressure screen shows: a reset only, or individual tire pressures.",
+   "warning": "If the individual tire pressures disappear from the screen after a change or an update, this is why."
+  },
+  "022": {
+   "name": "Start button",
+   "category": "Vehicle and market",
+   "what": "Whether the car has a physical start button. The Polestar 2 starts by sitting in it."
+  },
+  "023": {
+   "name": "Adaptive cruise control level",
+   "category": "Driver assistance",
+   "what": "Cruise control type: plain cruise, adaptive cruise, or adaptive cruise with stop and go at level 1 or 2. Level 2 is reported to follow more closely and resume more readily. Uses the forward radar and camera.",
+   "module": "ASDM (active safety)"
+  },
+  "024": {
+   "name": "Number of seats",
+   "category": "Seats and interior",
+   "what": "Seat count, used by the belt reminder and occupant systems."
+  },
+  "025": {
+   "name": "Seat heating calibration",
+   "category": "Seats and interior",
+   "what": "Calibration set for the seat heaters."
+  },
+  "026": {
+   "name": "Humidity sensor calibration",
+   "category": "Climate",
+   "what": "Calibration set for the windscreen humidity sensor."
+  },
+  "028": {
+   "name": "Audio system",
+   "category": "Infotainment and displays",
+   "what": "Audio system level. Choosing a different level without the matching amplifier and speakers gives no sound improvement and can mute channels."
+  },
+  "029": {
+   "name": "Charging inlet type",
+   "category": "Charging and battery",
+   "what": "Charge port standard. The charging module uses it to decide how to talk to chargers.",
+   "warning": "Charging inlet standard. A wrong value can stop the car from charging."
+  },
+  "030": {
+   "name": "12 V battery",
+   "category": "Powertrain",
+   "what": "12 volt battery type and size, used by battery monitoring."
+  },
+  "031": {
+   "name": "Alternator",
+   "category": "Powertrain",
+   "what": "Alternator type. Electric cars have none."
+  },
+  "032": {
+   "name": "Low voltage electrical configuration",
+   "category": "Powertrain",
+   "what": "12 volt system configuration for the vehicle type (BEV)."
+  },
+  "034": {
+   "name": "Engine thermostat heating",
+   "category": "Powertrain",
+   "what": "Heated thermostat setting carried over from combustion cars."
+  },
+  "035": {
+   "name": "Oil sump",
+   "category": "Powertrain",
+   "what": "Engine oil sump type."
+  },
+  "036": {
+   "name": "Adjustable speed limiter",
+   "category": "Driver assistance",
+   "what": "Adds a speed limiter you set yourself (ASL), with 03 adding the automatic variant (AVSL). One XC60 owner reports 03 working; no Polestar 2 result has been posted."
+  },
+  "040": {
+   "name": "Active grille shutter",
+   "category": "Body and glass",
+   "what": "Grille and spoiler shutters that open for cooling and close for aero."
+  },
+  "042": {
+   "name": "Part number format",
+   "category": "Vehicle and market",
+   "what": "Format of part numbers shown in diagnostics."
+  },
+  "043": {
+   "name": "Top speed limit",
+   "category": "Powertrain",
+   "what": "The maximum speed the car will allow. Factory value is 17 (210 km/h). Raising it raises the cap, not the motor's ability to reach it.",
+   "warning": "Factory is 17 (210 km/h, about 130 mph). A cap above the car's rated top speed can also be above the tires' speed rating. A higher cap does not add motor power."
+  },
+  "044": {
+   "name": "Stop-in speed",
+   "category": "Driver assistance",
+   "what": "Speed below which certain stop functions engage."
+  },
+  "045": {
+   "name": "Remote preconditioning from app",
+   "category": "Climate",
+   "what": "Remote start style preconditioning from the phone app. Polestar handles preconditioning through its own app path."
+  },
+  "046": {
+   "name": "Diagnosis system",
+   "category": "Vehicle and market",
+   "what": "On-board diagnostics standard."
+  },
+  "047": {
+   "name": "Urea / AdBlue",
+   "category": "Powertrain",
+   "what": "Diesel exhaust fluid system."
+  },
+  "048": {
+   "name": "Oil level sensor",
+   "category": "Powertrain",
+   "what": "Engine oil level sensor."
+  },
+  "049": {
+   "name": "Performance mode",
+   "category": "Powertrain",
+   "what": "Whether the performance drive mode is present. On the Polestar 2 this ties to the paid Performance Software upgrade (parameter 406).",
+   "warning": "Goes with parameter 406, the paid Performance Software upgrade."
+  },
+  "050": {
+   "name": "Chassis type",
+   "category": "Chassis, brakes, steering",
+   "what": "Chassis tuning type: Standard, Sport, Dynamic, Police, Taxi, Touring. One XC40 owner reports 05 Police adds a key-operated emergency mode."
+  },
+  "052": {
+   "name": "Post impact braking",
+   "category": "Driver assistance",
+   "what": "Brakes the car automatically after a collision to reduce a secondary impact."
+  },
+  "053": {
+   "name": "Hill descent control",
+   "category": "Chassis, brakes, steering",
+   "what": "Holds a slow speed on steep descents."
+  },
+  "054": {
+   "name": "Rear brake size",
+   "category": "Chassis, brakes, steering",
+   "what": "Rear brake disc size and type, used by brake control."
+  },
+  "055": {
+   "name": "Front brake size",
+   "category": "Chassis, brakes, steering",
+   "what": "Front brake disc size and type, used by brake control."
+  },
+  "056": {
+   "name": "Brake pad type",
+   "category": "Chassis, brakes, steering",
+   "what": "Brake pad compound."
+  },
+  "057": {
+   "name": "Drive mode switch",
+   "category": "Chassis, brakes, steering",
+   "what": "How drive mode is selected."
+  },
+  "059": {
+   "name": "Continuously controlled chassis",
+   "category": "Chassis, brakes, steering",
+   "what": "Electronically adjustable dampers. Polestar 2 dampers are passive (manually adjustable Ohlins on Performance cars)."
+  },
+  "060": {
+   "name": "Levelling sensor configuration",
+   "category": "Chassis, brakes, steering",
+   "what": "Headlight levelling sensor layout."
+  },
+  "061": {
+   "name": "Hill start assist",
+   "category": "Chassis, brakes, steering",
+   "what": "Holds the brakes briefly when pulling away on a slope."
+  },
+  "064": {
+   "name": "Alarm",
+   "category": "Locks, keys, alarm",
+   "what": "Whether the theft alarm is fitted and active."
+  },
+  "066": {
+   "name": "Inclination sensor",
+   "category": "Locks, keys, alarm",
+   "what": "Alarm tilt sensor that detects towing or jacking."
+  },
+  "067": {
+   "name": "Steering column lock",
+   "category": "Locks, keys, alarm",
+   "what": "Mechanical steering lock."
+  },
+  "068": {
+   "name": "Panic alarm",
+   "category": "Locks, keys, alarm",
+   "what": "What the key fob panic button does, for example light only or light and sound."
+  },
+  "069": {
+   "name": "Alarm retrigger",
+   "category": "Locks, keys, alarm",
+   "what": "How many times the alarm cycle repeats when triggered again."
+  },
+  "070": {
+   "name": "Passive arming",
+   "category": "Locks, keys, alarm",
+   "what": "Arms the alarm automatically after you walk away, even if you did not lock it yourself.",
+   "warning": "With it off, the alarm does not arm itself when you walk away without locking."
+  },
+  "071": {
+   "name": "Foreign component detection",
+   "category": "Locks, keys, alarm",
+   "what": "Detects modules swapped in from another car."
+  },
+  "072": {
+   "name": "Immobiliser",
+   "category": "Locks, keys, alarm",
+   "what": "Immobiliser configuration. It ties the keys to the car; a wrong value can stop the car recognizing its keys.",
+   "warning": "Immobiliser setting. A wrong value can leave the car unable to start."
+  },
+  "073": {
+   "name": "Key warning",
+   "category": "Locks, keys, alarm",
+   "what": "Warns when the key is left in or taken out of the car."
+  },
+  "074": {
+   "name": "Upholstery attenuation",
+   "category": "Locks, keys, alarm",
+   "what": "How much the seat material weakens the key signal, used to tune keyless detection inside the car."
+  },
+  "075": {
+   "name": "Theft notification",
+   "category": "Locks, keys, alarm",
+   "what": "Sends a phone notification on an alarm event."
+  },
+  "076": {
+   "name": "Stolen vehicle tracking",
+   "category": "Locks, keys, alarm",
+   "what": "Telematics tracking of a stolen car."
+  },
+  "077": {
+   "name": "Assistance services",
+   "category": "Locks, keys, alarm",
+   "what": "Connected roadside and emergency assistance."
+  },
+  "078": {
+   "name": "HomeLink",
+   "category": "Body and glass",
+   "what": "Garage door opener version in the mirror or headliner."
+  },
+  "079": {
+   "name": "Car sharing",
+   "category": "Locks, keys, alarm",
+   "what": "Car sharing key functions. Not configured."
+  },
+  "080": {
+   "name": "Keyless antennas",
+   "category": "Locks, keys, alarm",
+   "what": "Number of keyless entry antennas fitted."
+  },
+  "081": {
+   "name": "Door handle type",
+   "category": "Locks, keys, alarm",
+   "what": "Capacitive touch door handles for keyless entry."
+  },
+  "082": {
+   "name": "Electric charge lid",
+   "category": "Charging and battery",
+   "what": "Motorized charge port door."
+  },
+  "084": {
+   "name": "Car lock type",
+   "category": "Locks, keys, alarm",
+   "what": "Lock and key scheme between the keys and the car. Changing it can stop every key from working.",
+   "warning": "Key pairing setting. A wrong value can stop every key, the phone key, and the card from working."
+  },
+  "085": {
+   "name": "Central lock type (deadlock)",
+   "category": "Locks, keys, alarm",
+   "what": "Deadlock mode that disables the inside handles when locked. Needs deadlock hardware; an XC40 owner reports the setting alone does nothing."
+  },
+  "086": {
+   "name": "Lock switch layout",
+   "category": "Locks, keys, alarm",
+   "what": "Where the central and local lock switches are."
+  },
+  "087": {
+   "name": "Child lock type",
+   "category": "Locks, keys, alarm",
+   "what": "Electric rear child locks."
+  },
+  "088": {
+   "name": "Private locking, trunk",
+   "category": "Locks, keys, alarm",
+   "what": "Locks the trunk separately so a valet key cannot open it."
+  },
+  "089": {
+   "name": "Slam locking",
+   "category": "Locks, keys, alarm",
+   "what": "Whether the car can lock by closing the door with the key inside or outside."
+  },
+  "090": {
+   "name": "Auto lock by speed",
+   "category": "Locks, keys, alarm",
+   "what": "Locks the doors when the car starts moving, and whether you can turn that off in the menu."
+  },
+  "091": {
+   "name": "Two step unlocking",
+   "category": "Locks, keys, alarm",
+   "what": "Whether the first unlock press opens only the driver door."
+  },
+  "092": {
+   "name": "Key fob frequency",
+   "category": "Locks, keys, alarm",
+   "what": "Radio frequency of the key fob (434 MHz, the US band). The fobs only work on the frequency they are built for.",
+   "warning": "Key fob radio frequency. The fobs only work on the frequency they are built for."
+  },
+  "093": {
+   "name": "Key fob encryption",
+   "category": "Locks, keys, alarm",
+   "what": "Key fob radio encryption setting. A mismatch with the fobs can stop them working.",
+   "warning": "Key fob encryption. A mismatch with the fobs can stop them working."
+  },
+  "094": {
+   "name": "Passive entry",
+   "category": "Locks, keys, alarm",
+   "what": "Keyless entry with the key in your pocket, including the remote tag."
+  },
+  "095": {
+   "name": "Lock feedback",
+   "category": "Locks, keys, alarm",
+   "what": "Flashes the lights when you lock and unlock."
+  },
+  "096": {
+   "name": "Audible locking feedback",
+   "category": "Locks, keys, alarm",
+   "what": "Sound when you lock and unlock. Needs the siren or buzzer."
+  },
+  "097": {
+   "name": "Trunk release button",
+   "category": "Locks, keys, alarm",
+   "what": "Separate trunk release on the fob."
+  },
+  "098": {
+   "name": "Power tailgate",
+   "category": "Body and glass",
+   "what": "Powered tailgate."
+  },
+  "099": {
+   "name": "Hands-free tailgate (foot sensor)",
+   "category": "Body and glass",
+   "what": "Kick-to-open sensor under the rear bumper."
+  },
+  "100": {
+   "name": "Autonomous vehicle",
+   "category": "Driver assistance",
+   "what": "Autonomous vehicle configuration. Not configured."
+  },
+  "102": {
+   "name": "Designed position light",
+   "category": "Lighting",
+   "what": "A styled position light. Not configured."
+  },
+  "103": {
+   "name": "Exterior light signature / welcome pattern",
+   "category": "Lighting",
+   "what": "The light animation pattern shown when you approach and leave."
+  },
+  "104": {
+   "name": "Turn signal type",
+   "category": "Lighting",
+   "what": "Standard or sequential turn signals. Sequential needs lamps that support it. US lighting rules allow sequential signals."
+  },
+  "105": {
+   "name": "Welcome and goodbye lights",
+   "category": "Lighting",
+   "what": "Approach and home safe lighting and its pattern."
+  },
+  "106": {
+   "name": "Headlamp type",
+   "category": "Lighting",
+   "what": "Tells the car which headlamp hardware is fitted: 11 Type A or 12 Type B pixel LED with headlamp control module. Owners report Type B keeps auto high beam on across drives but can turn off the amber side markers.",
+   "warning": "Owners set 12 (Type B) on Type A cars to keep auto and adaptive high beam on between drives. The headlamp modules then log U230051 (central configuration not programmed) and can log B167F92, with no visible symptom reported. Software updates can reset this value, so check it after each update.",
+   "module": "HCML / HCMR (headlamp modules)"
+  },
+  "107": {
+   "name": "Exterior light logic",
+   "category": "Lighting",
+   "what": "Which light switch positions run the daytime running lights. 04 is DRL in Auto. Orbit's 2023 list also has 05, daytime running light or dipped (low) beam in all positions, which may keep the headlamps on in Auto without changing 106. Not tested on a Polestar 2."
+  },
+  "108": {
+   "name": "DRL type",
+   "category": "Lighting",
+   "what": "Daytime running light behavior, including what the DRL does while the turn signal flashes."
+  },
+  "109": {
+   "name": "Automatic high beam",
+   "category": "Lighting",
+   "what": "Automatic high beam type: AHB1 on/off, or AHB3 adaptive pixel that shades oncoming cars. The pixel values need the pixel headlamps fitted.",
+   "module": "HCML / HCMR (headlamp modules)"
+  },
+  "110": {
+   "name": "Fog lights when towing",
+   "category": "Lighting",
+   "what": "Turns the rear fog light off when a trailer is connected."
+  },
+  "111": {
+   "name": "Tourist light",
+   "category": "Lighting",
+   "what": "Setting to adjust the beam for driving on the other side of the road."
+  },
+  "112": {
+   "name": "Cornering light",
+   "category": "Lighting",
+   "what": "Lights the side of the road when turning."
+  },
+  "113": {
+   "name": "Front fog light restriction",
+   "category": "Lighting",
+   "what": "Whether front fog lights are blocked while high beam is on."
+  },
+  "114": {
+   "name": "Emergency brake light",
+   "category": "Lighting",
+   "what": "Flashes the brake lights under hard braking, extended light area."
+  },
+  "115": {
+   "name": "Front fog light type",
+   "category": "Lighting",
+   "what": "Front fog lamp type. Needs lamps and wiring; an XC40 retrofit without them did not light."
+  },
+  "116": {
+   "name": "Daytime running light type",
+   "category": "Lighting",
+   "what": "DRL lamp type and whether it doubles as the position light."
+  },
+  "117": {
+   "name": "Door handle lights",
+   "category": "Lighting",
+   "what": "Puddle or handle lights on the door handles."
+  },
+  "118": {
+   "name": "Autolight function",
+   "category": "Lighting",
+   "what": "Automatic headlight settings and sensitivity thresholds."
+  },
+  "120": {
+   "name": "Windscreen wipers",
+   "category": "Body and glass",
+   "what": "Wiper arm type (wet arms, not heated)."
+  },
+  "121": {
+   "name": "Headlight cleaning",
+   "category": "Body and glass",
+   "what": "Headlight washers."
+  },
+  "123": {
+   "name": "IR reflective windscreen",
+   "category": "Body and glass",
+   "what": "Infrared reflecting windscreen glass."
+  },
+  "124": {
+   "name": "Rear wiper",
+   "category": "Body and glass",
+   "what": "Rear window wiper. Not fitted on the Polestar 2."
+  },
+  "125": {
+   "name": "Automatic luggage cover",
+   "category": "Body and glass",
+   "what": "Powered luggage concealing."
+  },
+  "126": {
+   "name": "Passenger airbag type",
+   "category": "Airbags and restraints",
+   "what": "Passenger airbag inflator type. The airbag module uses it to decide how hard to deploy."
+  },
+  "127": {
+   "name": "Seat track sensors",
+   "category": "Airbags and restraints",
+   "what": "Seat position sensors that adjust airbag deployment for how close you sit."
+  },
+  "128": {
+   "name": "Lap belt pretensioner",
+   "category": "Airbags and restraints",
+   "what": "Lap belt pretensioner fitted."
+  },
+  "129": {
+   "name": "Pyrotechnic steering column",
+   "category": "Airbags and restraints",
+   "what": "Collapsing steering column."
+  },
+  "130": {
+   "name": "Adaptive load limiter front",
+   "category": "Airbags and restraints",
+   "what": "Front seat belt load limiters."
+  },
+  "131": {
+   "name": "Occupant weight sensor",
+   "category": "Airbags and restraints",
+   "what": "Passenger seat sensor that turns the passenger airbag on or off."
+  },
+  "132": {
+   "name": "Passenger airbag cutoff switch",
+   "category": "Airbags and restraints",
+   "what": "Key switch to turn off the passenger airbag."
+  },
+  "133": {
+   "name": "Knee airbag",
+   "category": "Airbags and restraints",
+   "what": "Driver knee airbag."
+  },
+  "134": {
+   "name": "Passenger airbag",
+   "category": "Airbags and restraints",
+   "what": "Passenger airbag fitted."
+  },
+  "135": {
+   "name": "Reversible belt retractors",
+   "category": "Airbags and restraints",
+   "what": "Electric pre-crash belt tensioners."
+  },
+  "136": {
+   "name": "Pedestrian protection",
+   "category": "Airbags and restraints",
+   "what": "Pedestrian airbag or pop-up bonnet. Not configured."
+  },
+  "137": {
+   "name": "Third row belt detection",
+   "category": "Airbags and restraints",
+   "what": "Third row buckle sensors. Not applicable to a five seat car."
+  },
+  "138": {
+   "name": "Second row belt detection",
+   "category": "Airbags and restraints",
+   "what": "Rear seat buckle sensors for the belt reminder."
+  },
+  "139": {
+   "name": "Front bumper type",
+   "category": "Body and glass",
+   "what": "Front bumper variant."
+  },
+  "140": {
+   "name": "Rear skid plate",
+   "category": "Body and glass",
+   "what": "Accessory rear skid plate."
+  },
+  "142": {
+   "name": "Park assist",
+   "category": "Driver assistance",
+   "what": "Park assist level."
+  },
+  "144": {
+   "name": "Distance alert",
+   "category": "Driver assistance",
+   "what": "Shows a warning when you follow the car ahead too closely, even without cruise control on. Uses the forward radar and camera."
+  },
+  "145": {
+   "name": "Traffic jam assist level",
+   "category": "Driver assistance",
+   "what": "Traffic jam assist level.",
+   "module": "ASDM (active safety)"
+  },
+  "146": {
+   "name": "Collision mitigation front",
+   "category": "Driver assistance",
+   "what": "Front collision warning and automatic braking."
+  },
+  "147": {
+   "name": "Connected safety",
+   "category": "Driver assistance",
+   "what": "Shares hazard light and slippery road warnings with other connected cars."
+  },
+  "148": {
+   "name": "Curve speed warning and assist",
+   "category": "Driver assistance",
+   "what": "Curve speed warning alerts you before a bend that is too fast; curve speed assist slows the car in adaptive cruise. 03 is assist only and 04 is both."
+  },
+  "149": {
+   "name": "Traffic sign information",
+   "category": "Driver assistance",
+   "what": "Road sign recognition. US variant without speed limit adaptation (the cruise does not follow signs automatically)."
+  },
+  "150": {
+   "name": "Lane keeping aid",
+   "category": "Driver assistance",
+   "what": "Steers gently back when you drift out of lane."
+  },
+  "151": {
+   "name": "Electronic horizon",
+   "category": "Driver assistance",
+   "what": "Map data ahead of the car, used by curve speed assist and adaptive cruise."
+  },
+  "152": {
+   "name": "Blind spot information",
+   "category": "Driver assistance",
+   "what": "BLIS blind spot warning with cross traffic alert."
+  },
+  "153": {
+   "name": "Rear collision warning",
+   "category": "Driver assistance",
+   "what": "Rear collision warning and mitigation.",
+   "warning": "Handled by the active safety module (ASDM). Watch for new active safety fault codes after a change."
+  },
+  "154": {
+   "name": "Parking camera (360)",
+   "category": "Driver assistance",
+   "what": "Camera system and how it behaves in reverse. Needs the four cameras of the 360 system. 06 forces the 360 view in reverse; owners report 0B (360 Gen2) keeps the last view you chose."
+  },
+  "155": {
+   "name": "Speed warning",
+   "category": "Driver assistance",
+   "what": "Warns when you go above a speed you set. Uses the instrument display only."
+  },
+  "156": {
+   "name": "Folding mirrors",
+   "category": "Body and glass",
+   "what": "Power retractable door mirrors."
+  },
+  "157": {
+   "name": "Driver display",
+   "category": "Infotainment and displays",
+   "what": "Driver instrument display type (12.3 inch gen 2)."
+  },
+  "158": {
+   "name": "Head-up display",
+   "category": "Infotainment and displays",
+   "what": "Head-up display. Not fitted on the Polestar 2."
+  },
+  "159": {
+   "name": "Belt reminder logic",
+   "category": "Airbags and restraints",
+   "what": "Seat belt reminder behavior, US logic for all seats."
+  },
+  "160": {
+   "name": "Instrument cluster calibration (market)",
+   "category": "Vehicle and market",
+   "what": "Which market's parameter set the car uses. Many market defaults follow from it."
+  },
+  "161": {
+   "name": "Units",
+   "category": "Infotainment and displays",
+   "what": "Temperature, clock, distance, and consumption units."
+  },
+  "162": {
+   "name": "Service distance",
+   "category": "Vehicle and market",
+   "what": "Distance between service reminders."
+  },
+  "163": {
+   "name": "Service time interval",
+   "category": "Vehicle and market",
+   "what": "Time between service reminders."
+  },
+  "164": {
+   "name": "Service hour interval",
+   "category": "Vehicle and market",
+   "what": "Operating hours between service reminders."
+  },
+  "166": {
+   "name": "Extended speed indication",
+   "category": "Infotainment and displays",
+   "what": "Extra speed display behavior (US extended). Its visible effect is not documented."
+  },
+  "167": {
+   "name": "Trip computer",
+   "category": "Infotainment and displays",
+   "what": "Trip computer and trip statistics."
+  },
+  "168": {
+   "name": "Screen themes",
+   "category": "Infotainment and displays",
+   "what": "Theme value for the display graphics: Standard, R-Design, Inscription, Polestar. On a Sensus V60 it changed only the boot logo; the effect on the Polestar 2 is not reported."
+  },
+  "169": {
+   "name": "Clean compartment",
+   "category": "Climate",
+   "what": "Clean zone interior air function."
+  },
+  "170": {
+   "name": "Rear AC",
+   "category": "Climate",
+   "what": "Rear air conditioning unit."
+  },
+  "171": {
+   "name": "Additional heater",
+   "category": "Climate",
+   "what": "Fuel fired auxiliary heater."
+  },
+  "172": {
+   "name": "Refrigerant type",
+   "category": "Climate",
+   "what": "AC refrigerant (R1234yf)."
+  },
+  "173": {
+   "name": "AC compressor type",
+   "category": "Climate",
+   "what": "Electric AC compressor."
+  },
+  "174": {
+   "name": "Air quality system",
+   "category": "Climate",
+   "what": "Cabin air quality filter system."
+  },
+  "175": {
+   "name": "HVAC type",
+   "category": "Climate",
+   "what": "Climate unit size and zones."
+  },
+  "176": {
+   "name": "Rear view mirror type",
+   "category": "Body and glass",
+   "what": "Auto dimming inside and outside mirrors."
+  },
+  "177": {
+   "name": "Panoramic roof",
+   "category": "Body and glass",
+   "what": "Glass roof hatch."
+  },
+  "178": {
+   "name": "Window pinch protection",
+   "category": "Body and glass",
+   "what": "Window anti-pinch level."
+  },
+  "179": {
+   "name": "Ventilated front seats",
+   "category": "Seats and interior",
+   "what": "Front seat ventilation."
+  },
+  "182": {
+   "name": "Parking climate",
+   "category": "Climate",
+   "what": "Climate control while parked: none, unplugged parking climate, or full parking climate."
+  },
+  "183": {
+   "name": "Interior lighting level",
+   "category": "Lighting",
+   "what": "Interior light package."
+  },
+  "184": {
+   "name": "Power seat memory",
+   "category": "Seats and interior",
+   "what": "Driver seat memory, passenger without memory."
+  },
+  "185": {
+   "name": "Third row seat",
+   "category": "Seats and interior",
+   "what": "Fold and rise third row. Not applicable."
+  },
+  "186": {
+   "name": "Heated steering wheel",
+   "category": "Seats and interior",
+   "what": "Steering wheel heater."
+  },
+  "187": {
+   "name": "Rear headrests",
+   "category": "Seats and interior",
+   "what": "Second row headrest type (fixed or folding)."
+  },
+  "188": {
+   "name": "Tinted tailgate window",
+   "category": "Body and glass",
+   "what": "Tailgate glass tint."
+  },
+  "189": {
+   "name": "Rear seat ventilation",
+   "category": "Seats and interior",
+   "what": "Rear seat ventilation."
+  },
+  "190": {
+   "name": "GNSS",
+   "category": "Infotainment and displays",
+   "what": "Satellite positioning receiver."
+  },
+  "191": {
+   "name": "Telematics module",
+   "category": "Infotainment and displays",
+   "what": "Telematics unit market variant (US / Canada)."
+  },
+  "193": {
+   "name": "Radio system",
+   "category": "Infotainment and displays",
+   "what": "HD Radio and SiriusXM satellite radio, US."
+  },
+  "195": {
+   "name": "DVD / media region",
+   "category": "Infotainment and displays",
+   "what": "Media region code."
+  },
+  "196": {
+   "name": "Wi-Fi bands",
+   "category": "Infotainment and displays",
+   "what": "Wi-Fi frequency bands supported."
+  },
+  "197": {
+   "name": "Display language",
+   "category": "Infotainment and displays",
+   "what": "Menu language of the system (US English)."
+  },
+  "198": {
+   "name": "Voice control",
+   "category": "Infotainment and displays",
+   "what": "Speech recognition fitted."
+  },
+  "199": {
+   "name": "Speech language",
+   "category": "Infotainment and displays",
+   "what": "Language of voice prompts and recognition."
+  },
+  "200": {
+   "name": "Wi-Fi mode",
+   "category": "Infotainment and displays",
+   "what": "Wi-Fi client and hotspot."
+  },
+  "201": {
+   "name": "Connectivity",
+   "category": "Infotainment and displays",
+   "what": "Connected services level."
+  },
+  "202": {
+   "name": "Digital owner's manual",
+   "category": "Infotainment and displays",
+   "what": "Owner's manual in the center display."
+  },
+  "204": {
+   "name": "TV tuner",
+   "category": "Infotainment and displays",
+   "what": "Digital TV tuner."
+  },
+  "207": {
+   "name": "Video allowed",
+   "category": "Infotainment and displays",
+   "what": "When video may show on the center display: never, always, or speed dependent.",
+   "warning": "With 02 (always), owners report the car's own cameras can show while driving; media video stays blocked. Pairs with parameter 208."
+  },
+  "208": {
+   "name": "Driver distraction protection",
+   "category": "Infotainment and displays",
+   "what": "Limits what the center display lets the driver do while moving.",
+   "warning": "With it off, the center display may let the driver use functions while moving that are normally blocked. Usually changed together with 207."
+  },
+  "209": {
+   "name": "Real time traffic map",
+   "category": "Infotainment and displays",
+   "what": "Real time traffic map region (North America)."
+  },
+  "211": {
+   "name": "Trailer module",
+   "category": "Body and glass",
+   "what": "Tow bar electrics module."
+  },
+  "212": {
+   "name": "Alcolock",
+   "category": "Vehicle and market",
+   "what": "Alcohol interlock."
+  },
+  "213": {
+   "name": "Running board",
+   "category": "Body and glass",
+   "what": "Side steps."
+  },
+  "214": {
+   "name": "Restricted key",
+   "category": "Locks, keys, alarm",
+   "what": "Valet / restricted key profile."
+  },
+  "215": {
+   "name": "Decor trim lighting",
+   "category": "Lighting",
+   "what": "Illuminated interior trim."
+  },
+  "218": {
+   "name": "Telephone system",
+   "category": "Infotainment and displays",
+   "what": "Cellular phone system standard."
+  },
+  "219": {
+   "name": "Handsfree microphones",
+   "category": "Infotainment and displays",
+   "what": "Number of handsfree microphones fitted.",
+   "module": "IHU (infotainment)"
+  },
+  "220": {
+   "name": "Language region",
+   "category": "Infotainment and displays",
+   "what": "Language region (North America)."
+  },
+  "221": {
+   "name": "Service booking",
+   "category": "Infotainment and displays",
+   "what": "Connected service booking."
+  },
+  "223": {
+   "name": "Connected navigation",
+   "category": "Infotainment and displays",
+   "what": "Navigation with connected features."
+  },
+  "224": {
+   "name": "Phone mirroring",
+   "category": "Infotainment and displays",
+   "what": "Wireless CarPlay and Android Auto."
+  },
+  "225": {
+   "name": "Tire pressure target: low speed, light load, front",
+   "category": "Chassis, brakes, steering",
+   "what": "Recommended pressure the tire monitoring compares against."
+  },
+  "226": {
+   "name": "Tire pressure target: low speed, light load, rear",
+   "category": "Chassis, brakes, steering",
+   "what": "Recommended pressure the tire monitoring compares against."
+  },
+  "227": {
+   "name": "Tire pressure target: low speed, heavy load, front",
+   "category": "Chassis, brakes, steering",
+   "what": "Recommended pressure the tire monitoring compares against."
+  },
+  "228": {
+   "name": "Tire pressure target: low speed, heavy load, rear",
+   "category": "Chassis, brakes, steering",
+   "what": "Recommended pressure the tire monitoring compares against."
+  },
+  "229": {
+   "name": "Tire pressure target: high speed, light load, front",
+   "category": "Chassis, brakes, steering",
+   "what": "Recommended pressure the tire monitoring compares against."
+  },
+  "230": {
+   "name": "Tire pressure target: high speed, light load, rear",
+   "category": "Chassis, brakes, steering",
+   "what": "Recommended pressure the tire monitoring compares against."
+  },
+  "231": {
+   "name": "Tire pressure target: high speed, heavy load, front",
+   "category": "Chassis, brakes, steering",
+   "what": "Recommended pressure the tire monitoring compares against."
+  },
+  "232": {
+   "name": "Tire pressure target: high speed, heavy load, rear",
+   "category": "Chassis, brakes, steering",
+   "what": "Recommended pressure the tire monitoring compares against."
+  },
+  "235": {
+   "name": "Phone as key",
+   "category": "Locks, keys, alarm",
+   "what": "Phone as key with passive entry and start.",
+   "module": "CEM"
+  },
+  "237": {
+   "name": "Ride height / air suspension",
+   "category": "Chassis, brakes, steering",
+   "what": "Air suspension."
+  },
+  "238": {
+   "name": "Brake actuator damping",
+   "category": "Chassis, brakes, steering",
+   "what": "Friction brake actuator variant."
+  },
+  "239": {
+   "name": "Front seat massage",
+   "category": "Seats and interior",
+   "what": "Massage seats."
+  },
+  "240": {
+   "name": "Lumbar support",
+   "category": "Seats and interior",
+   "what": "Power lumbar support (4 way)."
+  },
+  "241": {
+   "name": "Seat cushion extension",
+   "category": "Seats and interior",
+   "what": "Extendable seat cushion."
+  },
+  "242": {
+   "name": "Front headrests",
+   "category": "Seats and interior",
+   "what": "Front headrest type."
+  },
+  "243": {
+   "name": "Side bolster adjust",
+   "category": "Seats and interior",
+   "what": "Power side bolsters."
+  },
+  "244": {
+   "name": "Passenger seat remote control",
+   "category": "Seats and interior",
+   "what": "Driver control of the passenger seat."
+  },
+  "245": {
+   "name": "Easy entry seat",
+   "category": "Seats and interior",
+   "what": "Seat moves back for entry and exit."
+  },
+  "247": {
+   "name": "Cabin filter type",
+   "category": "Climate",
+   "what": "Cabin air filter (multifilter)."
+  },
+  "248": {
+   "name": "Smoke sensor",
+   "category": "Climate",
+   "what": "Cabin smoke sensor."
+  },
+  "249": {
+   "name": "Overhead console type",
+   "category": "Lighting",
+   "what": "Overhead console type (touch)."
+  },
+  "250": {
+   "name": "Certification variant / electric distance to empty",
+   "category": "Vehicle and market",
+   "what": "Some Orbit database versions label this a certification variant (for example US). The 2023 Orbit list names the same number Electric distance to empty, with consumption defaults. The two labels come from different Orbit database versions."
+  },
+  "251": {
+   "name": "Intelligent speed assist",
+   "category": "Driver assistance",
+   "what": "EU style intelligent speed assistance. Not configured on this US car."
+  },
+  "253": {
+   "name": "Front turn signal lamp type",
+   "category": "Lighting",
+   "what": "Front direction indicator lamp type (LED with diagnostics)."
+  },
+  "254": {
+   "name": "Rear turn signal lamp type",
+   "category": "Lighting",
+   "what": "Rear direction indicator lamp type, connected over LIN."
+  },
+  "255": {
+   "name": "Rear fog lamp type",
+   "category": "Lighting",
+   "what": "Rear fog lamp type, connected over LIN."
+  },
+  "256": {
+   "name": "Bending light",
+   "category": "Lighting",
+   "what": "Headlights that swivel into bends, high and low beam."
+  },
+  "257": {
+   "name": "Rear position lamp type",
+   "category": "Lighting",
+   "what": "Rear position lamp type, connected over LIN."
+  },
+  "258": {
+   "name": "Brake lamp type",
+   "category": "Lighting",
+   "what": "Rear stop lamp type, connected over LIN."
+  },
+  "259": {
+   "name": "Reversing lamp type",
+   "category": "Lighting",
+   "what": "Reversing lamp type, connected over LIN."
+  },
+  "260": {
+   "name": "Restrictions",
+   "category": "Other",
+   "what": "A restrictions setting with no named target."
+  },
+  "261": {
+   "name": "EGSM switch",
+   "category": "Chassis, brakes, steering",
+   "what": "Gear selector switch type (two step).",
+   "module": "EGSM (gear selector)"
+  },
+  "262": {
+   "name": "Thermal management",
+   "category": "Charging and battery",
+   "what": "Battery and cabin thermal management generation."
+  },
+  "263": {
+   "name": "Heat pump",
+   "category": "Climate",
+   "what": "Heat pump."
+  },
+  "266": {
+   "name": "Electric oil pump",
+   "category": "Powertrain",
+   "what": "Electric engine oil pump. Electric cars have no engine oil system."
+  },
+  "267": {
+   "name": "Tire pressure monitoring type",
+   "category": "Chassis, brakes, steering",
+   "what": "Indirect TPMS using wheel speed, US algorithm."
+  },
+  "268": {
+   "name": "Cylinders",
+   "category": "Powertrain",
+   "what": "Engine cylinder count. None."
+  },
+  "270": {
+   "name": "VEM infotainment settings (battery optimization)",
+   "category": "Charging and battery",
+   "what": "Vehicle energy management options in the display, including battery optimization and whether a button for it appears. Current value: no optimization, no button, cloud access. Another value may add a preconditioning button; not confirmed."
+  },
+  "271": {
+   "name": "Stop start function memory",
+   "category": "Powertrain",
+   "what": "Engine stop/start button and memory. Electric cars normally read always off."
+  },
+  "273": {
+   "name": "Adaptive rear lights",
+   "category": "Lighting",
+   "what": "Rear lights that brighten in fog or rain."
+  },
+  "275": {
+   "name": "Rear seat remote",
+   "category": "Seats and interior",
+   "what": "Rear seat remote functions."
+  },
+  "276": {
+   "name": "Special vehicle",
+   "category": "Vehicle and market",
+   "what": "Police, taxi, or other special vehicle profile."
+  },
+  "277": {
+   "name": "Power state machine",
+   "category": "Vehicle and market",
+   "what": "Vehicle power mode logic version."
+  },
+  "289": {
+   "name": "Escalated emergency stop",
+   "category": "Driver assistance",
+   "what": "If the driver stops responding while Pilot Assist is on, the car slows to a stop in its lane and turns on the hazards. Level 3 here."
+  },
+  "290": {
+   "name": "Occupant safe positioning",
+   "category": "Airbags and restraints",
+   "what": "Pre-crash occupant positioning (OSP gen 2)."
+  },
+  "291": {
+   "name": "Stop light during one pedal drive",
+   "category": "Lighting",
+   "what": "Brake lights come on when one pedal drive slows the car."
+  },
+  "292": {
+   "name": "Extended parking climate",
+   "category": "Climate",
+   "what": "Longer climate while parked."
+  },
+  "293": {
+   "name": "Unplugged parking climate",
+   "category": "Climate",
+   "what": "Parking climate when not plugged in."
+  },
+  "294": {
+   "name": "Keep climate on",
+   "category": "Climate",
+   "what": "Lets climate keep running after you leave the car (for a pet, for example)."
+  },
+  "295": {
+   "name": "Backlit decor",
+   "category": "Lighting",
+   "what": "Backlit interior decor panels."
+  },
+  "296": {
+   "name": "Rheostat thumbwheel",
+   "category": "Lighting",
+   "what": "Thumbwheel to dim instrument lighting."
+  },
+  "297": {
+   "name": "PIP",
+   "category": "Other",
+   "what": "PIP setting; function not documented."
+  },
+  "301": {
+   "name": "Driver airbag type",
+   "category": "Airbags and restraints",
+   "what": "Driver airbag inflator stage."
+  },
+  "302": {
+   "name": "Side impact sensor version",
+   "category": "Airbags and restraints",
+   "what": "Rear side detection sensor version (RSDS3)."
+  },
+  "303": {
+   "name": "Pyrotechnic subframe nuts",
+   "category": "Airbags and restraints",
+   "what": "Crash release nuts on the rear subframe."
+  },
+  "304": {
+   "name": "Two stage knee airbag",
+   "category": "Airbags and restraints",
+   "what": "Knee airbag stage type."
+  },
+  "305": {
+   "name": "Parking sensor generation",
+   "category": "Driver assistance",
+   "what": "Generation of the parking sensors (GEN6). The parking system expects the generation fitted."
+  },
+  "307": {
+   "name": "C-pillar sensors",
+   "category": "Airbags and restraints",
+   "what": "Crash sensors in the C-pillars."
+  },
+  "308": {
+   "name": "SRS market variant",
+   "category": "Airbags and restraints",
+   "what": "Airbag system market calibration."
+  },
+  "309": {
+   "name": "Forward radar",
+   "category": "Driver assistance",
+   "what": "Forward looking radar and its heated emblem.",
+   "module": "FLR (forward radar)"
+  },
+  "310": {
+   "name": "Front corner radars",
+   "category": "Driver assistance",
+   "what": "Front side radars."
+  },
+  "311": {
+   "name": "Forward camera",
+   "category": "Driver assistance",
+   "what": "Forward looking camera for driver assistance.",
+   "module": "FLC2 (forward camera)"
+  },
+  "312": {
+   "name": "Lane change assist",
+   "category": "Driver assistance",
+   "what": "Pilot Assist lane change support level.",
+   "warning": "Lane change assist level 2 works together with parameter 494. Owners have not reported it working on a Polestar 2.",
+   "module": "ASDM (active safety)"
+  },
+  "313": {
+   "name": "Safety coach",
+   "category": "Driver assistance",
+   "what": "Driving feedback coach."
+  },
+  "314": {
+   "name": "Adaptive cruise version",
+   "category": "Driver assistance",
+   "what": "Adaptive cruise software version used with parameter 023."
+  },
+  "315": {
+   "name": "Drive away information",
+   "category": "Driver assistance",
+   "what": "Tells you when the car ahead moves off."
+  },
+  "316": {
+   "name": "Emergency lane keeping",
+   "category": "Driver assistance",
+   "what": "Steers back from oncoming traffic or the road edge (eLKA level 4).",
+   "module": "ASDM (active safety)"
+  },
+  "317": {
+   "name": "Evasive manoeuvre assist",
+   "category": "Driver assistance",
+   "what": "Adds steering help when you swerve around an obstacle.",
+   "module": "ASDM (active safety)"
+  },
+  "318": {
+   "name": "Autopilot",
+   "category": "Driver assistance",
+   "what": "Autonomous driving level. Not configured."
+  },
+  "319": {
+   "name": "Belt reminder, second row",
+   "category": "Airbags and restraints",
+   "what": "Rear seat occupant switches for the belt reminder."
+  },
+  "321": {
+   "name": "Brake pulse interface",
+   "category": "Chassis, brakes, steering",
+   "what": "Brake pulse warning interface."
+  },
+  "322": {
+   "name": "Oncoming braking",
+   "category": "Driver assistance",
+   "what": "Brakes for an oncoming car in your lane, plus high beam warning."
+  },
+  "323": {
+   "name": "Rear automatic braking",
+   "category": "Driver assistance",
+   "what": "Automatic braking when reversing toward an obstacle."
+  },
+  "324": {
+   "name": "Vacuum-less brake system",
+   "category": "Chassis, brakes, steering",
+   "what": "Brake booster type."
+  },
+  "327": {
+   "name": "Wheel arch",
+   "category": "Body and glass",
+   "what": "Wheel arch trim."
+  },
+  "328": {
+   "name": "Starter motor",
+   "category": "Powertrain",
+   "what": "Engine starter."
+  },
+  "329": {
+   "name": "48 V disconnect",
+   "category": "Powertrain",
+   "what": "Mild hybrid 48 volt disconnect."
+  },
+  "330": {
+   "name": "Battery state of health in display",
+   "category": "Charging and battery",
+   "what": "Shows the high voltage battery state of health. May not show on every software version."
+  },
+  "331": {
+   "name": "Light intensity",
+   "category": "Lighting",
+   "what": "Light intensity setting, standard."
+  },
+  "334": {
+   "name": "Rear bumper type",
+   "category": "Body and glass",
+   "what": "Rear bumper variant."
+  },
+  "335": {
+   "name": "Floor sensors in HVAC",
+   "category": "Climate",
+   "what": "Footwell temperature sensors."
+  },
+  "336": {
+   "name": "Particulate matter sensor",
+   "category": "Climate",
+   "what": "PM2.5 air quality sensor.",
+   "warning": "If the config declares a sensor that is not fitted, the central module (CEM) logs U136987, APMS missing message. A failed sensor logs the same code, so check which is the case before changing it.",
+   "module": "CEM"
+  },
+  "337": {
+   "name": "Center console switch module",
+   "category": "Infotainment and displays",
+   "what": "Center console switch module type."
+  },
+  "338": {
+   "name": "Pre-clean",
+   "category": "Climate",
+   "what": "Cleans the cabin air before you get in."
+  },
+  "340": {
+   "name": "Advanced air cleaner",
+   "category": "Climate",
+   "what": "Ionizing air cleaner."
+  },
+  "343": {
+   "name": "Auxiliary water pump",
+   "category": "Climate",
+   "what": "Extra coolant pump."
+  },
+  "344": {
+   "name": "Side and rear glass type",
+   "category": "Body and glass",
+   "what": "Tempered or laminated side and rear glass."
+  },
+  "346": {
+   "name": "Rear sun curtain",
+   "category": "Body and glass",
+   "what": "Electric rear window blind."
+  },
+  "347": {
+   "name": "High voltage coolant heater",
+   "category": "Climate",
+   "what": "Electric coolant heater for cabin and battery heat."
+  },
+  "348": {
+   "name": "Heat exchanger temperature sensor",
+   "category": "Climate",
+   "what": "Sensor on the heat exchanger."
+  },
+  "349": {
+   "name": "Ionic air cleaner",
+   "category": "Climate",
+   "what": "Ionizer in the cabin air."
+  },
+  "350": {
+   "name": "Seat memory positions",
+   "category": "Seats and interior",
+   "what": "Number of seat memory presets."
+  },
+  "351": {
+   "name": "Side window sunblinds",
+   "category": "Body and glass",
+   "what": "Side window blinds."
+  },
+  "352": {
+   "name": "Sun sensor",
+   "category": "Climate",
+   "what": "Sun load sensor for the climate system.",
+   "module": "CEM"
+  },
+  "353": {
+   "name": "Humidity sensor",
+   "category": "Climate",
+   "what": "Windscreen humidity sensor for fog prevention."
+  },
+  "354": {
+   "name": "Compartment temperature sensor",
+   "category": "Climate",
+   "what": "Cabin temperature sensor type."
+  },
+  "355": {
+   "name": "PTC heater",
+   "category": "Climate",
+   "what": "Electric air heater."
+  },
+  "357": {
+   "name": "Rear passenger door switch pack",
+   "category": "Body and glass",
+   "what": "Rear door switch pack."
+  },
+  "358": {
+   "name": "Active noise control",
+   "category": "Infotainment and displays",
+   "what": "Noise cancelling through the speakers."
+  },
+  "359": {
+   "name": "Exterior sound menu",
+   "category": "Infotainment and displays",
+   "what": "Whether the menu offers control of the pedestrian warning sound. US FMVSS 141 requires that sound at low speed, which is why US cars hide the control.",
+   "warning": "In the US, FMVSS 141 requires the pedestrian warning sound whenever the car is out of park at low speed, so it has to stay on even if the menu offers to turn it off. 01 hides the menu control, which is the US factory setting.",
+   "module": "ESM (exterior sound)"
+  },
+  "360": {
+   "name": "Radio band",
+   "category": "Infotainment and displays",
+   "what": "Radio frequency band and tuning step (USA)."
+  },
+  "362": {
+   "name": "USB",
+   "category": "Infotainment and displays",
+   "what": "USB hub type (USB-C)."
+  },
+  "363": {
+   "name": "Aux input",
+   "category": "Infotainment and displays",
+   "what": "Auxiliary audio input."
+  },
+  "364": {
+   "name": "Exterior sound module calibration",
+   "category": "Infotainment and displays",
+   "what": "Calibration of the pedestrian warning sound module (front and rear, type A, US)."
+  },
+  "365": {
+   "name": "Workshop Wi-Fi mode",
+   "category": "Vehicle and market",
+   "what": "Wi-Fi workshop mode used by service tools."
+  },
+  "366": {
+   "name": "Wireless phone charger",
+   "category": "Infotainment and displays",
+   "what": "Inductive phone charging with an on/off button."
+  },
+  "367": {
+   "name": "Remote battery management",
+   "category": "Charging and battery",
+   "what": "Battery management from the phone app. The Polestar app manages charging through the cloud, so this probably does nothing."
+  },
+  "368": {
+   "name": "Engine family type / ANC",
+   "category": "Powertrain",
+   "what": "Some Orbit database versions label this No ANC (active noise control); the 2023 Orbit list names it Engine family type. The labels come from different Orbit database versions."
+  },
+  "369": {
+   "name": "Chinese battery symbol",
+   "category": "Vehicle and market",
+   "what": "China market legal battery symbol."
+  },
+  "371": {
+   "name": "Exterior sound system",
+   "category": "Infotainment and displays",
+   "what": "Pedestrian warning speakers fitted: front unit on the Polestar 2. A 2022 US Polestar 2 owner reports 03 (front and rear) gives an exterior speaker fault, and 01 alone gives a startup error."
+  },
+  "372": {
+   "name": "Telematics node type",
+   "category": "Infotainment and displays",
+   "what": "Telematics and connectivity module fitted (TCAM)."
+  },
+  "373": {
+   "name": "Premium traffic info",
+   "category": "Infotainment and displays",
+   "what": "Premium TMC traffic data."
+  },
+  "374": {
+   "name": "Polestar level",
+   "category": "Powertrain",
+   "what": "Polestar drive mode mapping label. On Polestar cars it reads Polestar Car. One owner reports it changes only a label in the transmission controller and adds no power."
+  },
+  "376": {
+   "name": "Mobility fleet",
+   "category": "Vehicle and market",
+   "what": "Fleet and mobility service functions."
+  },
+  "378": {
+   "name": "High voltage battery",
+   "category": "Charging and battery",
+   "what": "The traction battery pack the modules expect: chemistry, voltage, capacity, and module layout. Confirm the pack on the window sticker or in the Polestar app before trusting or changing this value.",
+   "warning": "Battery management, charging, and range calculations use this to know which pack is fitted. A value that does not match the pack can cause charging faults, wrong range estimates, or battery warnings."
+  },
+  "379": {
+   "name": "Infotainment automotive services",
+   "category": "Infotainment and displays",
+   "what": "Google automotive services region."
+  },
+  "380": {
+   "name": "Parameter file major version",
+   "category": "Vehicle and market",
+   "what": "Labelled SW Major, Minor, and Patch by Orbit, but on at least one Polestar 2 these read 3.6.4 across two years of software updates. They are most likely the parameter file format version, not the car's software version. Check Settings, System on the car for the software version."
+  },
+  "381": {
+   "name": "Parameter file minor version",
+   "category": "Vehicle and market",
+   "what": "Labelled SW Major, Minor, and Patch by Orbit, but on at least one Polestar 2 these read 3.6.4 across two years of software updates. They are most likely the parameter file format version, not the car's software version. Check Settings, System on the car for the software version."
+  },
+  "382": {
+   "name": "Creep option",
+   "category": "Chassis, brakes, steering",
+   "what": "Whether a creep on/off option appears in the menu."
+  },
+  "383": {
+   "name": "Parameter file patch version",
+   "category": "Vehicle and market",
+   "what": "Labelled SW Major, Minor, and Patch by Orbit, but on at least one Polestar 2 these read 3.6.4 across two years of software updates. They are most likely the parameter file format version, not the car's software version. Check Settings, System on the car for the software version."
+  },
+  "384": {
+   "name": "DC charging performance",
+   "category": "Charging and battery",
+   "what": "Maximum DC fast charge current the car requests (500 A). The charging module uses it to negotiate with chargers.",
+   "warning": "DC fast charging current. The value is used when negotiating with chargers; a wrong value can slow or block fast charging."
+  },
+  "401": {
+   "name": "Rain sensor",
+   "category": "Body and glass",
+   "what": "Auto wipers activated by a button."
+  },
+  "402": {
+   "name": "Center display",
+   "category": "Infotainment and displays",
+   "what": "Center display (Polestar 11.2 inch)."
+  },
+  "406": {
+   "name": "Performance Software",
+   "category": "Powertrain",
+   "what": "Polestar's paid Performance Software upgrade for dual motor cars, sold as an official over the air unlock. The power change itself lives in the motor control software, so this flag alone is not reported to add power.",
+   "warning": "Fine if the upgrade was bought. If it was set by hand, owners report it adds no power, and the mismatch with Polestar's records shows up in a dealer scan. Purchase status is not known from the files."
+  },
+  "407": {
+   "name": "Coolant level indication",
+   "category": "Climate",
+   "what": "Low coolant warning."
+  },
+  "408": {
+   "name": "Rear suspension type",
+   "category": "Chassis, brakes, steering",
+   "what": "Rear suspension geometry."
+  },
+  "409": {
+   "name": "Inertial measurement unit",
+   "category": "Chassis, brakes, steering",
+   "what": "Motion sensor type for stability control."
+  },
+  "410": {
+   "name": "Vacuum sensor",
+   "category": "Chassis, brakes, steering",
+   "what": "Brake vacuum sensor."
+  },
+  "411": {
+   "name": "Car wash mode",
+   "category": "Chassis, brakes, steering",
+   "what": "Mode that keeps the car rolling in neutral and stops wipers and auto locking for a car wash. May not exist on the Polestar 2 software."
+  },
+  "413": {
+   "name": "Convenience start",
+   "category": "Vehicle and market",
+   "what": "Car starts when you sit in it."
+  },
+  "414": {
+   "name": "Convenience stop",
+   "category": "Vehicle and market",
+   "what": "Car turns off when you leave it."
+  },
+  "415": {
+   "name": "Driver seat occupant sensor",
+   "category": "Airbags and restraints",
+   "what": "Occupant detection sensor in the driver seat."
+  },
+  "441": {
+   "name": "Center display theme",
+   "category": "Infotainment and displays",
+   "what": "Driver display or system theme: Clear, Louder, or Hyper."
+  },
+  "442": {
+   "name": "Switches",
+   "category": "Other",
+   "what": "A switch set; function not documented."
+  },
+  "444": {
+   "name": "Front supplementary lamp",
+   "category": "Lighting",
+   "what": "Extra front lamp."
+  },
+  "448": {
+   "name": "Global open and close",
+   "category": "Body and glass",
+   "what": "Opens or closes all windows by holding the lock or unlock button on the key fob."
+  },
+  "450": {
+   "name": "NFC and wireless charging",
+   "category": "Infotainment and displays",
+   "what": "NFC key reader and wireless phone charging combination. 04 declares both.",
+   "warning": "04 declares both NFC and wireless charging. If the NFC reader is not fitted, expect an NFC related fault code."
+  },
+  "452": {
+   "warning": "Orbit has no label for the factory value 00, so its effect is not documented. Note the original value before changing it.",
+   "what": "Touch screen and rotary knob configuration. Orbit shows no label for the factory 00 value."
+  },
+  "454": {
+   "name": "AM radio",
+   "category": "Infotainment and displays",
+   "what": "Whether AM radio is offered."
+  },
+  "456": {
+   "name": "Rear shoulder belt pretensioners",
+   "category": "Airbags and restraints",
+   "what": "Second row belt pretensioners."
+  },
+  "462": {
+   "name": "Seat heating mats",
+   "category": "Seats and interior",
+   "what": "Seat cushion and backrest heater mats."
+  },
+  "463": {
+   "name": "Mirror memory",
+   "category": "Seats and interior",
+   "what": "Door mirrors linked to seat memory."
+  },
+  "464": {
+   "name": "Supercapacitor",
+   "category": "Powertrain",
+   "what": "Supercapacitor backup power."
+  },
+  "465": {
+   "name": "PM2.5 module",
+   "category": "Climate",
+   "what": "Inside or outside PM2.5 climate control module."
+  },
+  "467": {
+   "name": "Tailgate buttons",
+   "category": "Body and glass",
+   "what": "Tailgate close and lock buttons."
+  },
+  "482": {
+   "name": "Second row seat split",
+   "category": "Seats and interior",
+   "what": "Rear seat split configuration."
+  },
+  "484": {
+   "name": "Logo light",
+   "category": "Lighting",
+   "what": "Lynk and Co logo light. Not applicable to a Polestar."
+  },
+  "490": {
+   "name": "Tailgate outer opening trigger",
+   "category": "Body and glass",
+   "what": "Outside tailgate handle type (soft touch)."
+  },
+  "494": {
+   "name": "Highway assist (auto lane change)",
+   "category": "Driver assistance",
+   "what": "Highway Assist: 02 adds automatic lane changes with hands on the wheel, 03 allows hands off.",
+   "warning": "Value 03 allows automatic lane changes with your hands off the wheel. The Polestar 2 has no driver monitoring camera, which hands-off systems normally use to check that the driver is watching the road. If the car acts on 03, it may change lanes with no hands on the wheel and no check of your attention. Factory reads show 00.",
+   "module": "ASDM (active safety)"
+  },
+  "501": {
+   "name": "Washer fluid level",
+   "category": "Body and glass",
+   "what": "Low washer fluid warning."
+  }
+ },
+ "srs": [
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  159,
+  290,
+  301,
+  302,
+  303,
+  304,
+  306,
+  307,
+  308,
+  319,
+  415,
+  456,
+  457,
+  458,
+  470,
+  487
+ ],
+ "srs_warning": "Airbag and restraint configuration. The airbag module uses it to decide what is fitted and how to deploy. A value that does not match the hardware lights the airbag warning and can change or disable deployment in a crash.",
+ "tire_targets": [
+  225,
+  226,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232
+ ],
+ "tire_warning": "Tire pressure monitoring compares against this target. Changing it changes when the low pressure warning comes on."
+}
