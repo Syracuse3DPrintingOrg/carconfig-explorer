@@ -55,6 +55,13 @@ uv run playwright install chromium
 uv run pytest
 ```
 
+After cloning, turn on the repository's git hooks, which check commit
+messages and the commit address before they leave your machine:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Data
 
 | File | What it holds |
